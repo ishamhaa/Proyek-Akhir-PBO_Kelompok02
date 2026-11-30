@@ -9,7 +9,7 @@ public abstract class Butir
     public int NomorLevel { get; }
 
     public bool SudahDibalik { get; private set; }
-
+    public TingkatIngat? PenilaianTerakhir { get; private set; }
     protected Butir(
         string id,
         string depan,
@@ -41,6 +41,47 @@ public abstract class Butir
     {
         SudahDibalik = true;
     }
+
+public void Nilai(TingkatIngat tingkatIngat)
+{
+    if (!SudahDibalik)
+    {
+        throw new PenilaianTidakValidException(
+            "Kartu harus dibalik sebelum dinilai.");
+    }
+
+    if (!Enum.IsDefined(tingkatIngat))
+    {
+        throw new PenilaianTidakValidException(
+            "Tingkat ingatan tidak valid.");
+    }
+
+    PenilaianTerakhir = tingkatIngat;
+}
+
+public virtual string UmpanBalik(TingkatIngat tingkatIngat)
+{
+    if (!Enum.IsDefined(tingkatIngat))
+    {
+        throw new PenilaianTidakValidException(
+            "Tingkat ingatan tidak valid.");
+    }
+
+    return tingkatIngat switch
+    {
+        TingkatIngat.Lupa =>
+            "Tidak apa-apa! Pelajari kembali rumus ini.",
+
+        TingkatIngat.Ragu =>
+            "Hampir bisa! Coba perhatikan kembali penjelasannya.",
+
+        TingkatIngat.Ingat =>
+            "Bagus! Kamu sudah mengingat rumus ini.",
+
+        _ => throw new PenilaianTidakValidException(
+            "Tingkat ingatan tidak valid.")
+    };
+}
 
     public abstract string TampilBelakang();
 
