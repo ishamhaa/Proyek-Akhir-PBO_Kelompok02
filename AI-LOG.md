@@ -16,7 +16,11 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 
 ## Anggota 2: Isham Hawali Arijuddin (akun GitHub: ishamhaa)
 
-[Isham mengisi sendiri: tabel seperti di atas, atau tulis "tidak memakai AI".]
+| Tanggal | Alat | Prompt (ringkas) | Bagian yang dipakai | Yang diubah atau diperiksa sendiri |
+|---|---|---|---|---|
+| 30 November 2026 | Claude | Memeriksa isi repo dan riwayat git, lalu menyusun rencana mengejar pos M2 yang terlewat | Urutan pengerjaan minggu ini, pembagian langkah per anggota, dan keputusan memotong ruang lingkup M2 menjadi satu topik Level 1 | Temuan dicek ulang sendiri lewat `git log` dan `git status`; keputusan memotong ruang lingkup diambil sendiri setelah membaca Requirement bagian Jadwal baris M2 dan Proposal D4 (Tantangan Harian berprioritas Tambahan) |
+| 30 November 2026 | Claude | Menanyakan cara merge PR Wistara, galat `cannot lock ref` saat membuat branch, dan masalah akhir baris CRLF | Perintah git yang dijalankan: `checkout main`, `pull`, pembuatan branch `isham-m2-layar`, setelan `core.autocrlf` | Semua perintah dijalankan sendiri dan hasilnya diperiksa dengan `git status` dan `git branch`; nama branch diubah dari `isham/m2-layar` menjadi `isham-m2-layar` karena bentrok dengan branch `isham` yang sudah ada |
+| 30 November 2026 | Claude | Meminta draf struktur `FormUtama` sebagai shell penukar UserControl dan `BerandaView` sesuai Proposal D2 baris 1 | Kerangka `FormUtama.cs` dan `BerandaView.cs`: pola penukaran layar, event `TopikDipilih`, method `TambahKartuTopik` | Draf dipakai apa adanya tanpa perubahan; dijalankan dengan dotnet run dan tampilannya diperiksa, tiga kartu topik muncul dan bisa diklik. |
 
 ## Anggota 3: Rizqi Ardiansyah Putra Pratama (akun GitHub: Ciko1140)
 
