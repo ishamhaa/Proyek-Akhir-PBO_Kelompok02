@@ -19,6 +19,27 @@ var jam = new JamTetap(awal);
 var kartu = new List<Butir> { new KartuUji("a"), new KartuUji("b"), new KartuUji("c") };
 var memori = new PenyimpananMemori();
 
+// Pengujian Level.Bintang() 
+var levelBintangRizqi = new Level(1);
+
+Cek(levelBintangRizqi.Bintang(0) == 0, "Bintang: 0% = 0");
+Cek(levelBintangRizqi.Bintang(59) == 0, "Bintang: 59% = 0");
+Cek(levelBintangRizqi.Bintang(60) == 1, "Bintang: 60% = 1");
+Cek(levelBintangRizqi.Bintang(79) == 1, "Bintang: 79% = 1");
+Cek(levelBintangRizqi.Bintang(80) == 2, "Bintang: 80% = 2");
+Cek(levelBintangRizqi.Bintang(99) == 2, "Bintang: 99% = 2");
+Cek(levelBintangRizqi.Bintang(100) == 3, "Bintang: 100% = 3");
+
+Cek(
+    Melempar<ArgumentOutOfRangeException>(
+        () => levelBintangRizqi.Bintang(-1)),
+    "Bintang: persentase negatif ditolak");
+
+Cek(
+    Melempar<ArgumentOutOfRangeException>(
+        () => levelBintangRizqi.Bintang(101)),
+    "Bintang: persentase di atas 100 ditolak");
+
 PengelolaPengulangan BuatPengelola() => new(jam, kartu);
 
 // Alur satu sesi dari awal sampai akhir
