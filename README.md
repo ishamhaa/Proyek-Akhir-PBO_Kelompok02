@@ -100,17 +100,20 @@ classDiagram
       +Bintang(persenIngat) int
     }
     class SesiKartu {
+      +Balik()
       +Nilai(TingkatIngat)
       +event KartuDinilai
       +event SesiSelesai
     }
     class PengelolaPengulangan {
+      +Pantau(SesiKartu)
       +JumlahJatuhTempo() int
       +KartuHariIni() IReadOnlyList~Butir~
     }
     class JadwalKartu {
       +int Kotak
       +DateOnly JatuhTempo
+      +Terapkan(TingkatIngat, DateOnly)
     }
     class TantanganHarian {
       +BuatSesi() SesiKartu
@@ -123,6 +126,8 @@ classDiagram
       +int HariBeruntun
     }
     class ProgresPemain {
+      +Muat()
+      +PersenTerbaik(kunciSesi) int
       +MulaiTransaksi() TransaksiProgres
     }
     class TransaksiProgres {
@@ -152,6 +157,7 @@ classDiagram
     TantanganHarian ..> SesiKartu : membuat
     PapanPeringkat *-- EntriPeringkat
     ProgresPemain --> IPenyimpanan
+    ProgresPemain --> PengelolaPengulangan : menyimpan jadwal
     ProgresPemain ..> SesiKartu : langganan SesiSelesai
     ProgresPemain ..> TransaksiProgres : membuat
     IJam <|.. JamSistem
@@ -166,6 +172,7 @@ classDiagram
 
 ```bash
 dotnet run --project src/Aplikasi     # menjalankan aplikasi
+dotnet run --project tests/Logika.Cek # memeriksa logika inti tanpa tampilan
 ```
 
 ## Membuat paket rilis
@@ -184,13 +191,14 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 | ID | Persyaratan | Status | Catatan |
 |---|---|---|---|
 | P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | sebagian | Ide, proposal, dan mockup selesai; kerangka berjalan; isi dan uji coba belum |
-| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | sebagian | Rancangan kelas ada di bagian Rancangan; `Butir` (abstract) dan `Level` sudah dibuat, sisanya pos M2 |
-| K6 | Event | belum | Direncanakan: `KartuDinilai`, `SesiSelesai`, `RekorBaru` |
-| K7 | Logika murni | sebagian | Kerangka sudah memisahkan Logika dan Aplikasi; dijaga di setiap PR |
+| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | sebagian | Sudah ada: `Butir` (abstract), `Level`, `JadwalKartu`, `SesiKartu`, `PengelolaPengulangan`, `ProgresPemain`, `IJam` (`JamTetap`, `JamSistem`), `IPenyimpanan`, `TransaksiProgres` (IDisposable), `PenilaianTidakValidException`, `DataProgresRusakException`. Belum ada: `Level.Bintang`, `KartuRumus`/`KartuSimbol`/`KartuContoh`, `BankKartu`, `Dek`, `Topik`, `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat` |
+| K6 | Event | sebagian | `SesiKartu.KartuDinilai` dan `SesiKartu.SesiSelesai` dilanggan `PengelolaPengulangan` dan `ProgresPemain` lewat `ProgresPemain.Pantau(sesi)` (diperiksa di `tests/Logika.Cek`; belum dipasang pada tampilan); `RekorBaru` belum |
+| K7 | Logika murni | sebagian | Logika tidak merujuk Windows Forms; waktu lewat `IJam`, penyimpanan lewat `IPenyimpanan`. `dotnet run --project tests/Logika.Cek` menjalankan satu sesi belajar tanpa tampilan (jadwal Leitner, simpan, muat, data rusak) |
 
 ## Yang belum selesai
 
 - Persetujuan dosen atas perubahan rancangan 24 November 2026 (sasaran kelas 5 dan kelas 9, hanya kartu tanpa soal pilihan ganda), sebelum pos M2.
-- Kelas inti Logika (K1-K4) dan satu alur belajar dari awal sampai akhir (target pos M2, 29 November 2026).
-- Isi 57 kartu inti (90 kartu tambahan menyusul sebelum batas akhir), exception, event, dan uji coba pada minimal 3 pengguna (target pos M3, 6 Desember 2026).
+- Kelas kartu (`KartuRumus`, `KartuSimbol`, `KartuContoh`), `BankKartu`/`Dek`/`Topik`, dan tampilan, supaya satu alur belajar dapat dijalankan di aplikasi dari awal sampai akhir (target pos M2, 29 November 2026, sudah lewat). Alur sesi, jadwal ulang, dan penyimpanan sudah berjalan di tingkat logika (`tests/Logika.Cek`).
+- `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat`, serta nama samaran dan hari beruntun di `ProgresPemain`.
+- Isi 57 kartu inti (90 kartu tambahan menyusul sebelum batas akhir) dan uji coba pada minimal 3 pengguna (target pos M3, 6 Desember 2026).
 - Validasi isi: cek silang ke buku teks Kelas V dan Kelas IX oleh anggota lain, dan oleh guru matematika bila bersedia.

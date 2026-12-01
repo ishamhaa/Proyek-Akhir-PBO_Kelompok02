@@ -57,7 +57,11 @@ public void Nilai(TingkatIngat tingkatIngat)
     }
 
     PenilaianTerakhir = tingkatIngat;
+    Tutup(); // kartu dipakai lagi di sesi berikutnya, mulai dari sisi depan
 }
+
+    /// <summary>Mengembalikan kartu ke sisi depan. Dipanggil saat kartu dinilai dan saat sesi baru dimulai.</summary>
+    internal void Tutup() => SudahDibalik = false;
 
 public virtual string UmpanBalik(TingkatIngat tingkatIngat)
 {
