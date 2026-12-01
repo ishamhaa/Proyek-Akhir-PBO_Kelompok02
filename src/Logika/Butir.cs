@@ -10,6 +10,7 @@ public abstract class Butir
 
     public bool SudahDibalik { get; private set; }
     public TingkatIngat? PenilaianTerakhir { get; private set; }
+
     protected Butir(
         string id,
         string depan,
@@ -42,50 +43,50 @@ public abstract class Butir
         SudahDibalik = true;
     }
 
-public void Nilai(TingkatIngat tingkatIngat)
-{
-    if (!SudahDibalik)
+    public void Nilai(TingkatIngat tingkatIngat)
     {
-        throw new PenilaianTidakValidException(
-            "Kartu harus dibalik sebelum dinilai.");
-    }
+        if (!SudahDibalik)
+        {
+            throw new PenilaianTidakValidException(
+                "Kartu harus dibalik sebelum dinilai.");
+        }
 
-    if (!Enum.IsDefined(tingkatIngat))
-    {
-        throw new PenilaianTidakValidException(
-            "Tingkat ingatan tidak valid.");
-    }
+        if (!Enum.IsDefined(tingkatIngat))
+        {
+            throw new PenilaianTidakValidException(
+                "Tingkat ingatan tidak valid.");
+        }
 
-    PenilaianTerakhir = tingkatIngat;
-    Tutup(); // kartu dipakai lagi di sesi berikutnya, mulai dari sisi depan
-}
+        PenilaianTerakhir = tingkatIngat;
+        Tutup(); // kartu dipakai lagi di sesi berikutnya, mulai dari sisi depan
+    }
 
     /// <summary>Mengembalikan kartu ke sisi depan. Dipanggil saat kartu dinilai dan saat sesi baru dimulai.</summary>
     internal void Tutup() => SudahDibalik = false;
 
-public virtual string UmpanBalik(TingkatIngat tingkatIngat)
-{
-    if (!Enum.IsDefined(tingkatIngat))
+    public virtual string UmpanBalik(TingkatIngat tingkatIngat)
     {
-        throw new PenilaianTidakValidException(
-            "Tingkat ingatan tidak valid.");
+        if (!Enum.IsDefined(tingkatIngat))
+        {
+            throw new PenilaianTidakValidException(
+                "Tingkat ingatan tidak valid.");
+        }
+
+        return tingkatIngat switch
+        {
+            TingkatIngat.Lupa =>
+                "Tidak apa-apa! Pelajari kembali rumus ini.",
+
+            TingkatIngat.Ragu =>
+                "Hampir bisa! Coba perhatikan kembali penjelasannya.",
+
+            TingkatIngat.Ingat =>
+                "Bagus! Kamu sudah mengingat rumus ini.",
+
+            _ => throw new PenilaianTidakValidException(
+                "Tingkat ingatan tidak valid.")
+        };
     }
-
-    return tingkatIngat switch
-    {
-        TingkatIngat.Lupa =>
-            "Tidak apa-apa! Pelajari kembali rumus ini.",
-
-        TingkatIngat.Ragu =>
-            "Hampir bisa! Coba perhatikan kembali penjelasannya.",
-
-        TingkatIngat.Ingat =>
-            "Bagus! Kamu sudah mengingat rumus ini.",
-
-        _ => throw new PenilaianTidakValidException(
-            "Tingkat ingatan tidak valid.")
-    };
-}
 
     public abstract string TampilBelakang();
 
