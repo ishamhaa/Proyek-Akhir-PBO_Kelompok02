@@ -59,7 +59,9 @@ public class FormUtama : Form
         }
 
         var sesi = new SesiKartu($"{kodeTopik}.level1", kartu);
-        var kartuView = new KartuView(sesi);
+        var kartuView = new KartuView(sesi, "Lingkaran", 1);
+        kartuView.KeluarDiminta += (_, _) => TampilkanBeranda();
+        kartuView.CaraPakaiDiminta += (_, _) => TampilkanBantuan();
 
         kartuView.SesiSelesai += (_, hasil) =>
         {
