@@ -31,7 +31,7 @@ public class KartuView : UserControl
     /// <summary>Kartu yang ditandai Lupa, dipakai HasilView (WF4).</summary>
     public IReadOnlyList<Butir> KartuLupa => _kartuLupa;
 
-    public KartuView(SesiKartu sesi, string namaTopik, int nomorLevel)
+    public KartuView(SesiKartu sesi, string namaTopik, int? nomorLevel)
     {
         _sesi = sesi ?? throw new ArgumentNullException(nameof(sesi));
 
@@ -46,15 +46,15 @@ public class KartuView : UserControl
 
         var judul = new Label
         {
-            Text = $"{namaTopik}  ·  Level {nomorLevel}",
-            Font = new Font("Segoe UI", 16F, FontStyle.Bold),
+            Text = nomorLevel is int nomor ? $"{namaTopik}  ·  Level {nomor}" : namaTopik,
+            Font = Tema.FontSubjudul,
             AutoSize = true,
             Location = new Point(172, 18),
         };
 
         var tombolBantuan = new Button
         {
-            Text = "?  Cara Pakai",
+            Text = "Cara pakai",
             Size = new Size(170, 44),
         };
         tombolBantuan.Click += (_, _) => CaraPakaiDiminta?.Invoke(this, EventArgs.Empty);
@@ -84,68 +84,66 @@ public class KartuView : UserControl
         // ---------- sisi depan ----------
         var labelSisiDepan = new Label
         {
-            Text = "SISI DEPAN",
-            ForeColor = SystemColors.GrayText,
+            Text = "Sisi depan",
+            ForeColor = Tema.TeksSekunder,
             AutoSize = true,
-            Location = new Point(24, 20),
+            Margin = new Padding(0, 0, 0, 10),
         };
 
         _depan = new Label
         {
-            Font = new Font("Segoe UI", 20F),
+            Font = Tema.FontSubjudul,
             AutoSize = true,
-            MaximumSize = new Size(900, 0),
-            Location = new Point(24, 60),
+            Margin = new Padding(0, 0, 0, 24),
         };
 
         var tombolBalik = new Button
         {
             Text = "Balik kartu",
-            Size = new Size(260, 56),
-            Location = new Point(24, 200),
+            Size = new Size(220, 52),
+            Margin = Padding.Empty,
         };
         tombolBalik.Click += (_, _) => Balik();
 
-        _kartuDepan = new Panel { Dock = DockStyle.Fill, BorderStyle = BorderStyle.FixedSingle };
-        _kartuDepan.Controls.Add(labelSisiDepan);
-        _kartuDepan.Controls.Add(_depan);
-        _kartuDepan.Controls.Add(tombolBalik);
+        _kartuDepan = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Tema.PermukaanKartu };
+        _kartuDepan.Controls.Add(SusunIsi(labelSisiDepan, _depan, tombolBalik));
 
         // ---------- sisi belakang ----------
         var labelRumusUtama = new Label
         {
-            Text = "RUMUS UTAMA",
-            ForeColor = SystemColors.GrayText,
+            Text = "Rumus utama",
+            ForeColor = Tema.TeksSekunder,
             AutoSize = true,
-            Location = new Point(24, 20),
+            Margin = new Padding(0, 0, 0, 8),
         };
 
         _rumus = new Label
         {
-            Font = new Font("Segoe UI", 26F, FontStyle.Bold),
+            Font = Tema.FontRumus,
+            ForeColor = Tema.Aksen,
             AutoSize = true,
-            MaximumSize = new Size(900, 0),
-            Location = new Point(24, 56),
+            Margin = new Padding(0, 0, 0, 12),
         };
 
         _tampilBelakang = new Label
         {
             AutoSize = true,
-            MaximumSize = new Size(900, 0),
-            Location = new Point(24, 130),
+            Margin = new Padding(0, 0, 0, 16),
         };
 
         _tanyaIngat = new Label
         {
             Text = "Seberapa ingat kamu tadi?",
             AutoSize = true,
-            Location = new Point(24, 200),
+            Margin = new Padding(0, 0, 0, 8),
         };
 
         _panelNilai = new FlowLayoutPanel
         {
-            Location = new Point(24, 236),
-            Size = new Size(820, 70),
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = false,
+            Margin = Padding.Empty,
         };
         _panelNilai.Controls.Add(BuatTombolNilai("Lupa", TingkatIngat.Lupa));
         _panelNilai.Controls.Add(BuatTombolNilai("Ragu", TingkatIngat.Ragu));
@@ -154,16 +152,15 @@ public class KartuView : UserControl
         _umpanBalik = new Label
         {
             AutoSize = true,
-            MaximumSize = new Size(900, 0),
-            Location = new Point(24, 236),
+            Margin = new Padding(0, 0, 0, 12),
             Visible = false,
         };
 
         _tombolLanjut = new Button
         {
             Text = "Lanjut",
-            Size = new Size(260, 56),
-            Location = new Point(24, 320),
+            Size = new Size(220, 52),
+            Margin = Padding.Empty,
             Visible = false,
         };
         _tombolLanjut.Click += (_, _) => Lanjut();
@@ -171,16 +168,14 @@ public class KartuView : UserControl
         _kartuBelakang = new Panel
         {
             Dock = DockStyle.Fill,
-            BorderStyle = BorderStyle.FixedSingle,
+            AutoScroll = true,
+            BackColor = Tema.PermukaanKartu,
             Visible = false,
         };
-        _kartuBelakang.Controls.Add(labelRumusUtama);
-        _kartuBelakang.Controls.Add(_rumus);
-        _kartuBelakang.Controls.Add(_tampilBelakang);
-        _kartuBelakang.Controls.Add(_tanyaIngat);
-        _kartuBelakang.Controls.Add(_panelNilai);
-        _kartuBelakang.Controls.Add(_umpanBalik);
-        _kartuBelakang.Controls.Add(_tombolLanjut);
+        _kartuBelakang.Controls.Add(SusunIsi(
+            labelRumusUtama, _rumus, _tampilBelakang, _tanyaIngat, _panelNilai, _umpanBalik, _tombolLanjut));
+        _kartuDepan.SizeChanged += (_, _) => AturLebarTeks(_kartuDepan, _depan);
+        _kartuBelakang.SizeChanged += (_, _) => AturLebarTeks(_kartuBelakang, _rumus, _tampilBelakang, _umpanBalik);
 
         var isi = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16) };
         isi.Controls.Add(_kartuBelakang);
@@ -197,12 +192,40 @@ public class KartuView : UserControl
         TampilkanKartu();
     }
 
+    private static TableLayoutPanel SusunIsi(params Control[] kontrol)
+    {
+        var isi = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 1,
+            Padding = new Padding(24),
+        };
+        isi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        foreach (var elemen in kontrol)
+        {
+            isi.Controls.Add(elemen);
+        }
+
+        return isi;
+    }
+
+    private static void AturLebarTeks(Panel panel, params Label[] label)
+    {
+        int lebar = Math.Max(1, panel.ClientSize.Width - 48 - SystemInformation.VerticalScrollBarWidth);
+        foreach (var teks in label)
+        {
+            teks.MaximumSize = new Size(lebar, 0);
+        }
+    }
+
     private Button BuatTombolNilai(string teks, TingkatIngat tingkat)
     {
         var tombol = new Button
         {
             Text = teks,
-            Size = new Size(240, 56),
+            Size = new Size(172, 48),
             Margin = new Padding(0, 0, 16, 0),
         };
         tombol.Click += (_, _) => Nilai(tingkat);
@@ -217,6 +240,8 @@ public class KartuView : UserControl
         _kemajuan.Text = $"Kartu {_nomorKartu} dari {_sesi.JumlahKartu}";
         _bilah.Value = _nomorKartu - 1;
         _depan.Text = kartu.Depan;
+        _kartuDepan.AutoScrollPosition = Point.Empty;
+        _kartuBelakang.AutoScrollPosition = Point.Empty;
 
         _kartuDepan.Visible = true;
         _kartuBelakang.Visible = false;
@@ -234,12 +259,15 @@ public class KartuView : UserControl
         _sesi.Balik();
 
         _rumus.Text = kartu.Rumus;
-        _tampilBelakang.Text = kartu.TampilBelakang() == kartu.Rumus
+        string penjelasan = kartu.TampilBelakang();
+        _tampilBelakang.Text = penjelasan == kartu.Rumus
             ? kartu.NamaRumus
-            : kartu.TampilBelakang();
+            : string.Join(Environment.NewLine, penjelasan.Split(Environment.NewLine)
+                .Where(baris => baris != kartu.Rumus && baris != $"Rumus: {kartu.Rumus}"));
 
         _kartuDepan.Visible = false;
         _kartuBelakang.Visible = true;
+        _panelNilai.Controls[0].Focus();
     }
 
     private void Nilai(TingkatIngat tingkat)
@@ -272,6 +300,7 @@ public class KartuView : UserControl
         _panelNilai.Visible = false;
         _umpanBalik.Visible = true;
         _tombolLanjut.Visible = true;
+        _tombolLanjut.Focus();
         _bilah.Value = _nomorKartu;
     }
 

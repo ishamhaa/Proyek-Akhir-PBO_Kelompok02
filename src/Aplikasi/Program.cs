@@ -12,9 +12,11 @@ internal static class Program
 
         // Perakitan dependensi (DI): Logika hanya mengenal interface; implementasinya dipilih di sini.
         var penyimpanan = new PenyimpananBerkas("Mathflash");
-        // xeeftail: daftar kartu masih kosong sampai BankKartu ada; ganti dengan kartu dari BankKartu,
-        // lalu berikan pengelola dan progres ke FormUtama.
-        var pengelola = new PengelolaPengulangan(new JamSistem(), Array.Empty<Butir>());
+        var bank = BuatBankKartu();
+        var semuaKartu = bank.DaftarDek.SelectMany(dek => dek.DaftarTopik)
+            .SelectMany(topik => topik.DaftarLevel)
+            .SelectMany(level => level.DaftarButir);
+        var pengelola = new PengelolaPengulangan(new JamSistem(), semuaKartu);
         var progres = new ProgresPemain(penyimpanan, pengelola);
 
         try
@@ -42,7 +44,15 @@ internal static class Program
             BeriTahu(string.Join(Environment.NewLine + Environment.NewLine, pesan));
         }
 
-        Application.Run(new FormUtama());
+        Application.Run(new FormUtama(bank, pengelola, progres));
+    }
+
+    internal static BankKartu BuatBankKartu()
+    {
+        var bank = IsiBankKartu.Buat();
+        var kelas9 = bank.CariDek(9) ?? throw new InvalidOperationException("Dek Kelas 9 tidak tersedia.");
+        kelas9.TambahTopik(IsiBankKartu.BuatTopik("lingkaran", "Lingkaran", IsiKartu.Topik("lingkaran")));
+        return bank;
     }
 
     private static void BeriTahu(string pesan) =>

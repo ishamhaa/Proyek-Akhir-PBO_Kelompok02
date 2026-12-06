@@ -1,3 +1,5 @@
+using Logika;
+
 namespace Aplikasi;
 
 public class BerandaView : UserControl
@@ -6,11 +8,12 @@ public class BerandaView : UserControl
     private const int LebarMinimumKartu = 272;
     private readonly FlowLayoutPanel _daftarTopik;
 
+    public event EventHandler<Dek>? KelasDipilih;
     public event EventHandler<string>? TopikDipilih;
     public event EventHandler? CaraPakaiDiminta;
     public event EventHandler? UlangSekarangDiminta;
 
-    public BerandaView()
+    public BerandaView(IReadOnlyList<Dek> daftarDek, int kelasAktif, int jumlahUlang)
     {
         var judul = new Label
         {
@@ -22,15 +25,19 @@ public class BerandaView : UserControl
 
         var ringkasan = new Label
         {
-            Text = "0 kartu siap diulang\n0 hari beruntun",
+            Text = $"{jumlahUlang} kartu siap diulang",
             ForeColor = Tema.TeksSekunder,
             Anchor = AnchorStyles.Left,
             AutoSize = true,
             Margin = new Padding(0, 0, 16, 0),
         };
 
-        var tombolUlang = BuatTombol("Ulang sekarang", Tema.Aksen, Tema.TeksAksen, Tema.Aksen);
+        bool bisaUlang = jumlahUlang > 0;
+        var tombolUlang = bisaUlang
+            ? BuatTombol("Ulang sekarang", Tema.Aksen, Tema.TeksAksen, Tema.Aksen)
+            : BuatTombol("Ulang sekarang", Tema.PermukaanKartu, Tema.TeksSekunder, Tema.Garis);
         tombolUlang.Margin = new Padding(0, 0, 12, 0);
+        tombolUlang.Enabled = bisaUlang;
         tombolUlang.Click += (_, _) => UlangSekarangDiminta?.Invoke(this, EventArgs.Empty);
 
         var tombolBantuan = BuatTombol("Cara pakai", Tema.PermukaanKartu, Tema.Teks, Tema.Garis);
@@ -62,6 +69,19 @@ public class BerandaView : UserControl
             Margin = new Padding(0, 0, 0, 12),
         };
 
+        var pilihanKelas = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = false,
+            Margin = new Padding(0, 0, 0, 16),
+        };
+
+        foreach (var dek in daftarDek)
+        {
+            pilihanKelas.Controls.Add(BuatPilihanKelas(dek, dek.Kelas == kelasAktif));
+        }
+
         _daftarTopik = new FlowLayoutPanel
         {
             Dock = DockStyle.Fill,
@@ -76,10 +96,11 @@ public class BerandaView : UserControl
         {
             Dock = DockStyle.Fill,
             ColumnCount = 1,
-            RowCount = 4,
+            RowCount = 5,
             Padding = new Padding(32, 24, 32, 24),
         };
         isi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -87,13 +108,24 @@ public class BerandaView : UserControl
         isi.Controls.Add(judul, 0, 0);
         isi.Controls.Add(panelUlang, 0, 1);
         isi.Controls.Add(judulTopik, 0, 2);
-        isi.Controls.Add(_daftarTopik, 0, 3);
+        isi.Controls.Add(pilihanKelas, 0, 3);
+        isi.Controls.Add(_daftarTopik, 0, 4);
         Controls.Add(isi);
     }
 
-    public void TambahKartuTopik(string kode, string nama, string rumusUtama, int bintang)
+    public void KosongkanTopik()
     {
-        var kartu = new KartuTopik(nama, rumusUtama, $"{bintang} dari 9 bintang")
+        while (_daftarTopik.Controls.Count > 0)
+        {
+            var kartu = _daftarTopik.Controls[0];
+            _daftarTopik.Controls.RemoveAt(0);
+            kartu.Dispose();
+        }
+    }
+
+    public void TambahKartuTopik(string kode, string nama, string rumusUtama, int bintang, int bintangMaksimal)
+    {
+        var kartu = new KartuTopik(nama, rumusUtama, $"{bintang} dari {bintangMaksimal} bintang")
         {
             Margin = new Padding(0, 0, JarakKartu, JarakKartu),
             Cursor = Cursors.Hand,
@@ -102,6 +134,41 @@ public class BerandaView : UserControl
 
         _daftarTopik.Controls.Add(kartu);
         AturLebarKartu();
+    }
+
+    private RadioButton BuatPilihanKelas(Dek dek, bool terpilih)
+    {
+        var tombol = new RadioButton
+        {
+            Text = $"Kelas {dek.Kelas}",
+            Appearance = Appearance.Button,
+            AutoSize = true,
+            MinimumSize = new Size(112, 44),
+            TextAlign = ContentAlignment.MiddleCenter,
+            FlatStyle = FlatStyle.Flat,
+            UseVisualStyleBackColor = false,
+            Margin = new Padding(0, 0, 8, 0),
+            Checked = terpilih,
+        };
+
+        void Warnai()
+        {
+            tombol.BackColor = tombol.Checked ? Tema.Aksen : Tema.PermukaanKartu;
+            tombol.ForeColor = tombol.Checked ? Tema.TeksAksen : Tema.Teks;
+            tombol.FlatAppearance.CheckedBackColor = Tema.Aksen;
+            tombol.FlatAppearance.BorderColor = tombol.Checked ? Tema.Aksen : Tema.Garis;
+        }
+
+        tombol.CheckedChanged += (_, _) =>
+        {
+            Warnai();
+            if (tombol.Checked)
+            {
+                KelasDipilih?.Invoke(this, dek);
+            }
+        };
+        Warnai();
+        return tombol;
     }
 
     private void AturLebarKartu()

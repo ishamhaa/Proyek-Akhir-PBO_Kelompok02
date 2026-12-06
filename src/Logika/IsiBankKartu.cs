@@ -1,0 +1,37 @@
+namespace Logika;
+
+public static class IsiBankKartu
+{
+    public static BankKartu Buat()
+    {
+        var bank = new BankKartu();
+        var kelas5 = bank.CariDek(5) ?? throw new InvalidOperationException("Dek Kelas 5 tidak tersedia.");
+        var kelas9 = bank.CariDek(9) ?? throw new InvalidOperationException("Dek Kelas 9 tidak tersedia.");
+
+        kelas5.TambahTopik(BuatTopik("keliling-kelas5", "Keliling Bangun Datar",
+            IsiKartuRumus.KelilingKelas5(), IsiKartuSimbol.KelilingKelas5(), IsiKartuContoh.KelilingKelas5()));
+        kelas5.TambahTopik(BuatTopik("luas-kelas5", "Luas Bangun Datar",
+            IsiKartuRumus.LuasKelas5(), IsiKartuSimbol.LuasKelas5(), IsiKartuContoh.LuasKelas5()));
+        kelas9.TambahTopik(BuatTopik("peluang-kelas9", "Peluang",
+            IsiKartuRumus.PeluangKelas9(), IsiKartuSimbol.PeluangKelas9(), IsiKartuContoh.PeluangKelas9()));
+
+        return bank;
+    }
+
+    public static Topik BuatTopik(string kode, string nama, params IReadOnlyList<Butir>[] isiLevel)
+    {
+        var topik = new Topik(kode, nama);
+        for (int i = 0; i < isiLevel.Length; i++)
+        {
+            var level = new Level(i + 1);
+            foreach (var kartu in isiLevel[i])
+            {
+                level.TambahButir(kartu);
+            }
+
+            topik.TambahLevel(level);
+        }
+
+        return topik;
+    }
+}
