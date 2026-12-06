@@ -126,7 +126,10 @@ classDiagram
       +int HariBeruntun
     }
     class ProgresPemain {
+      +string NamaSamaran
+      +int HariBeruntun
       +Muat()
+      +UbahNamaSamaran(nama)
       +PersenTerbaik(kunciSesi) int
       +MulaiTransaksi() TransaksiProgres
     }
@@ -199,6 +202,6 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 - Persetujuan dosen atas perubahan rancangan 24 November 2026 (sasaran kelas 5 dan kelas 9, hanya kartu tanpa soal pilihan ganda), sebelum pos M2.
 - Kelas kartu (`KartuRumus`, `KartuSimbol`, `KartuContoh`), `BankKartu`/`Dek`/`Topik`, dan tampilan, supaya satu alur belajar dapat dijalankan di aplikasi dari awal sampai akhir (target pos M2, 29 November 2026, sudah lewat). Alur sesi, jadwal ulang, dan penyimpanan sudah berjalan di tingkat logika (`tests/Logika.Cek`).
-- `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat`, serta nama samaran dan hari beruntun di `ProgresPemain`.
+- `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat`.
 - Isi 57 kartu inti (90 kartu tambahan menyusul sebelum batas akhir) dan uji coba pada minimal 3 pengguna (target pos M3, 6 Desember 2026).
 - Validasi isi: cek silang ke buku teks Kelas V dan Kelas IX oleh anggota lain, dan oleh guru matematika bila bersedia.

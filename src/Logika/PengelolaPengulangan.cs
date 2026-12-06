@@ -13,6 +13,8 @@ public class PengelolaPengulangan
     /// <summary>Jadwal semua kartu yang pernah dinilai, dengan Id kartu sebagai kunci.</summary>
     public IReadOnlyDictionary<string, JadwalKartu> Jadwal => jadwal;
 
+    internal IJam Jam => jam;
+
     public PengelolaPengulangan(IJam jam, IEnumerable<Butir> semuaKartu)
     {
         ArgumentNullException.ThrowIfNull(jam);

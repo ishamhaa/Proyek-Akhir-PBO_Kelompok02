@@ -107,6 +107,11 @@ var rusakSemua = new[]
     "null",
     "{\"PersenTerbaik\":{\"x\":9999}}",
     "{\"PersenTerbaik\":{\"a\":50,\"x\":9999},\"Jadwal\":{}}",
+    "{\"NamaSamaran\":null,\"PersenTerbaik\":{},\"Jadwal\":{}}",
+    "{\"NamaSamaran\":\"   \",\"PersenTerbaik\":{},\"Jadwal\":{}}",
+    "{\"HariBeruntun\":-1,\"PersenTerbaik\":{},\"Jadwal\":{}}",
+    "{\"HariBeruntun\":3,\"TanggalTerakhirAktif\":null,\"PersenTerbaik\":{},\"Jadwal\":{}}",
+    "{\"HariBeruntun\":0,\"TanggalTerakhirAktif\":\"2026-12-01\",\"PersenTerbaik\":{},\"Jadwal\":{}}",
 };
 foreach (var rusak in rusakSemua)
 {
@@ -114,7 +119,15 @@ foreach (var rusak in rusakSemua)
     bocor.Simpan("mathflash.progres", rusak);
     var pengelolaR = BuatPengelola();
     var pg = new ProgresPemain(bocor, pengelolaR);
-    Cek(Melempar<DataProgresRusakException>(pg.Muat) && pengelolaR.Jadwal.Count == 0 && pg.PersenTerbaik("x") == 0 && pg.PersenTerbaik("a") == 0, $"data rusak ditangani: {rusak}");
+    Cek(
+        Melempar<DataProgresRusakException>(pg.Muat)
+        && pengelolaR.Jadwal.Count == 0
+        && pg.PersenTerbaik("x") == 0
+        && pg.PersenTerbaik("a") == 0
+        && pg.NamaSamaran == ProgresPemain.NamaSamaranBawaan
+        && pg.HariBeruntun == 0
+        && pg.TanggalTerakhirAktif is null,
+        $"data rusak ditangani: {rusak}");
 }
 
 // Muat ulang setelah data rusak membersihkan progres yang sebelumnya terisi
@@ -218,21 +231,95 @@ Cek(Melempar<ArgumentException>(() => new PengelolaPengulangan(jam, new Butir?[]
 // Sesi yang sudah selesai menolak Balik dan Nilai
 Cek(sesi.Selesai && Melempar<InvalidOperationException>(sesi.Balik) && Melempar<InvalidOperationException>(() => sesi.Nilai(TingkatIngat.Ingat)), "sesi selesai menolak Balik dan Nilai");
 
-// Muat ulang saat penyimpanan kosong membersihkan persen dan jadwal lama
+// Muat ulang saat penyimpanan kosong membersihkan persen, jadwal, nama samaran, dan hari beruntun lama
 var penyimpananUji = new PenyimpananUji();
 var pengelolaM = BuatPengelola();
 var progresM = new ProgresPemain(penyimpananUji, pengelolaM);
+progresM.UbahNamaSamaran("Rina");
 var sesiM = new SesiKartu("m.1", kartu);
 progresM.Pantau(sesiM);
 foreach (var _ in kartu) { sesiM.Balik(); sesiM.Nilai(TingkatIngat.Ingat); }
-Cek(progresM.PersenTerbaik("m.1") == 100 && pengelolaM.Jadwal.Count == kartu.Count, "sebelum muat ulang: persen dan jadwal terisi");
+Cek(progresM.PersenTerbaik("m.1") == 100 && pengelolaM.Jadwal.Count == kartu.Count && progresM.NamaSamaran == "Rina" && progresM.HariBeruntun == 1, "sebelum muat ulang: persen, jadwal, nama samaran, dan hari beruntun terisi");
 penyimpananUji.Isi = null;
 progresM.Muat();
 Cek(progresM.PersenTerbaik("m.1") == 0, "muat dari penyimpanan kosong membersihkan persen lama");
 Cek(pengelolaM.Jadwal.Count == 0, "muat dari penyimpanan kosong membersihkan jadwal lama");
+Cek(progresM.NamaSamaran == ProgresPemain.NamaSamaranBawaan && progresM.HariBeruntun == 0 && progresM.TanggalTerakhirAktif is null, "muat dari penyimpanan kosong membersihkan nama samaran dan hari beruntun lama");
 
 // Sesi kosong ditolak
 Cek(Melempar<ArgumentException>(() => new SesiKartu("x", new List<Butir>())), "sesi tanpa kartu ditolak");
+
+// NamaSamaran: bawaan, UbahNamaSamaran, persistensi, dan penolakan input kosong
+var memoriProfil = new PenyimpananMemori();
+var jamProfil = new JamTetap(new DateOnly(2026, 12, 1));
+var pengelolaProfil = new PengelolaPengulangan(jamProfil, kartu);
+var progresProfil = new ProgresPemain(memoriProfil, pengelolaProfil);
+progresProfil.Muat();
+Cek(progresProfil.NamaSamaran == ProgresPemain.NamaSamaranBawaan && progresProfil.HariBeruntun == 0 && progresProfil.TanggalTerakhirAktif is null, "profil awal: nama samaran bawaan dan hari beruntun 0");
+progresProfil.UbahNamaSamaran("  Budi  ");
+Cek(progresProfil.NamaSamaran == "Budi", "UbahNamaSamaran merapikan spasi di tepi");
+Cek(Melempar<ArgumentException>(() => progresProfil.UbahNamaSamaran("")) && progresProfil.NamaSamaran == "Budi", "UbahNamaSamaran menolak string kosong tanpa mengubah nama");
+Cek(Melempar<ArgumentException>(() => progresProfil.UbahNamaSamaran("   ")) && progresProfil.NamaSamaran == "Budi", "UbahNamaSamaran menolak spasi saja tanpa mengubah nama");
+Cek(Melempar<ArgumentException>(() => progresProfil.UbahNamaSamaran(null!)) && progresProfil.NamaSamaran == "Budi", "UbahNamaSamaran menolak null tanpa mengubah nama");
+
+var progresProfilMuat = new ProgresPemain(memoriProfil, new PengelolaPengulangan(jamProfil, kartu));
+progresProfilMuat.Muat();
+Cek(progresProfilMuat.NamaSamaran == "Budi", "nama samaran pulih setelah muat ulang");
+
+// HariBeruntun: siklus harian, tidak ganda di hari yang sama, putus saat terlewat, dan jam mundur
+var hari1 = new DateOnly(2026, 12, 1);
+var jamStreak = new JamTetap(hari1);
+var memoriStreak = new PenyimpananMemori();
+var progresStreak = new ProgresPemain(memoriStreak, new PengelolaPengulangan(jamStreak, kartu));
+progresStreak.Muat();
+progresStreak.UbahNamaSamaran("Sari");
+
+var sesiS1 = new SesiKartu("s.1", kartu);
+progresStreak.Pantau(sesiS1);
+sesiS1.Balik(); sesiS1.Nilai(TingkatIngat.Ingat);
+Cek(progresStreak.HariBeruntun == 0 && progresStreak.TanggalTerakhirAktif is null, "HariBeruntun tidak naik di tengah sesi sebelum selesai");
+sesiS1.Balik(); sesiS1.Nilai(TingkatIngat.Ingat);
+sesiS1.Balik(); sesiS1.Nilai(TingkatIngat.Ingat);
+Cek(progresStreak.HariBeruntun == 1 && progresStreak.TanggalTerakhirAktif == hari1, "sesi selesai hari 1: HariBeruntun menjadi 1");
+
+var sesiS1Ulang = new SesiKartu("s.1", kartu);
+progresStreak.Pantau(sesiS1Ulang);
+foreach (var _ in kartu) { sesiS1Ulang.Balik(); sesiS1Ulang.Nilai(TingkatIngat.Ingat); }
+Cek(progresStreak.HariBeruntun == 1, "sesi kedua pada hari yang sama tidak menggandakan HariBeruntun");
+
+jamStreak.Majukan(1);
+var hari2 = jamStreak.HariIni;
+Cek(progresStreak.HariBeruntun == 1, "hari ke-2 sebelum sesi: HariBeruntun masih 1");
+var sesiS2 = new SesiKartu("s.1", kartu);
+progresStreak.Pantau(sesiS2);
+foreach (var _ in kartu) { sesiS2.Balik(); sesiS2.Nilai(TingkatIngat.Ingat); }
+Cek(progresStreak.HariBeruntun == 2 && progresStreak.TanggalTerakhirAktif == hari2, "sesi selesai hari ke-2: HariBeruntun menjadi 2");
+
+var progresStreakMuat = new ProgresPemain(memoriStreak, new PengelolaPengulangan(jamStreak, kartu));
+progresStreakMuat.Muat();
+Cek(progresStreakMuat.HariBeruntun == 2 && progresStreakMuat.NamaSamaran == "Sari" && progresStreakMuat.TanggalTerakhirAktif == hari2, "HariBeruntun dan NamaSamaran pulih setelah muat ulang");
+
+jamStreak.Majukan(2);
+var hari4 = jamStreak.HariIni;
+Cek(progresStreak.HariBeruntun == 0, "melewatkan satu hari penuh memutus HariBeruntun menjadi 0");
+var sesiS4 = new SesiKartu("s.1", kartu);
+progresStreak.Pantau(sesiS4);
+foreach (var _ in kartu) { sesiS4.Balik(); sesiS4.Nilai(TingkatIngat.Ingat); }
+Cek(progresStreak.HariBeruntun == 1 && progresStreak.TanggalTerakhirAktif == hari4, "sesi setelah terputus memulai ulang HariBeruntun dari 1");
+
+jamStreak.Majukan(-1);
+Cek(progresStreak.HariBeruntun == 1, "jam sistem mundur tidak memutus HariBeruntun");
+var sesiS3 = new SesiKartu("s.1", kartu);
+progresStreak.Pantau(sesiS3);
+foreach (var _ in kartu) { sesiS3.Balik(); sesiS3.Nilai(TingkatIngat.Ingat); }
+Cek(progresStreak.HariBeruntun == 1 && progresStreak.TanggalTerakhirAktif == hari4, "sesi saat jam mundur menjaga HariBeruntun dan TanggalTerakhirAktif");
+
+// Kompatibilitas data JSON lama (M2) tanpa NamaSamaran, HariBeruntun, atau TanggalTerakhirAktif
+var memoriLama = new PenyimpananMemori();
+memoriLama.Simpan("mathflash.progres", "{\"PersenTerbaik\":{\"k\":80},\"Jadwal\":{}}");
+var progresLama = new ProgresPemain(memoriLama, new PengelolaPengulangan(jamProfil, kartu));
+progresLama.Muat();
+Cek(progresLama.PersenTerbaik("k") == 80 && progresLama.NamaSamaran == ProgresPemain.NamaSamaranBawaan && progresLama.HariBeruntun == 0 && progresLama.TanggalTerakhirAktif is null, "data progres M2 tanpa kolom baru tetap terbaca dengan nilai bawaan");
 
 Console.WriteLine(gagal == 0 ? "\nSemua pemeriksaan lulus." : $"\n{gagal} pemeriksaan gagal.");
 return gagal == 0 ? 0 : 1;
