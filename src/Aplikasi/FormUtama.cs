@@ -1,3 +1,5 @@
+using Logika;
+
 namespace Aplikasi;
 
 public class FormUtama : Form
@@ -47,8 +49,32 @@ public class FormUtama : Form
         Tampilkan(beranda);
     }
 
-    private void TampilkanLevel(string kodeTopik)
-        => MessageBox.Show($"LevelView belum dibuat. Topik: {kodeTopik}");
+        private void TampilkanLevel(string kodeTopik)
+    {
+        var kartu = IsiKartu.Topik(kodeTopik);
+        if (kartu.Count == 0)
+        {
+            MessageBox.Show($"Belum ada kartu untuk topik {kodeTopik}.");
+            return;
+        }
+
+        var sesi = new SesiKartu($"{kodeTopik}.level1", kartu);
+        var kartuView = new KartuView(sesi, "Lingkaran", 1);
+        kartuView.KeluarDiminta += (_, _) => TampilkanBeranda();
+        kartuView.CaraPakaiDiminta += (_, _) => TampilkanBantuan();
+
+        kartuView.SesiSelesai += (_, hasil) =>
+        {
+            var bintang = new Level(1).Bintang(hasil.PersenIngat);
+            MessageBox.Show(
+                $"Selesai! {hasil.JumlahIngat} dari {hasil.JumlahKartu} kartu diingat "
+                + $"({hasil.PersenIngat}%). Bintang: {bintang}/3.",
+                "Hasil");
+            TampilkanBeranda();
+        };
+
+        Tampilkan(kartuView);
+    }
 
     private void TampilkanBantuan()
         => MessageBox.Show("BantuanView belum dibuat.");
