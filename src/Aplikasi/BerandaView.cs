@@ -2,6 +2,8 @@ namespace Aplikasi;
 
 public class BerandaView : UserControl
 {
+    private const int JarakKartu = 16;
+    private const int LebarMinimumKartu = 272;
     private readonly FlowLayoutPanel _daftarTopik;
 
     public event EventHandler<string>? TopikDipilih;
@@ -13,95 +15,183 @@ public class BerandaView : UserControl
         var judul = new Label
         {
             Text = "Mathflash",
-            Font = new Font("Segoe UI", 24F, FontStyle.Bold),
+            Font = Tema.FontJudul,
             AutoSize = true,
-            Location = new Point(24, 20),
+            Margin = new Padding(0, 0, 0, 20),
         };
 
         var ringkasan = new Label
         {
-            Text = "0 kartu siap diulang  ·  0 hari beruntun",
+            Text = "0 kartu siap diulang\n0 hari beruntun",
+            ForeColor = Tema.TeksSekunder,
+            Anchor = AnchorStyles.Left,
             AutoSize = true,
-            Location = new Point(24, 68),
+            Margin = new Padding(0, 0, 16, 0),
         };
 
-        var tombolUlang = new Button
-        {
-            Text = "Ulang sekarang",
-            Size = new Size(220, 52),
-            Location = new Point(24, 104),
-        };
+        var tombolUlang = BuatTombol("Ulang sekarang", Tema.Aksen, Tema.TeksAksen, Tema.Aksen);
+        tombolUlang.Margin = new Padding(0, 0, 12, 0);
         tombolUlang.Click += (_, _) => UlangSekarangDiminta?.Invoke(this, EventArgs.Empty);
 
-        var tombolBantuan = new Button
-        {
-            Text = "?  Cara Pakai",
-            Size = new Size(180, 52),
-            Location = new Point(260, 104),
-        };
+        var tombolBantuan = BuatTombol("Cara pakai", Tema.PermukaanKartu, Tema.Teks, Tema.Garis);
         tombolBantuan.Click += (_, _) => CaraPakaiDiminta?.Invoke(this, EventArgs.Empty);
+
+        var panelUlang = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 3,
+            RowCount = 1,
+            Padding = new Padding(16),
+            Margin = new Padding(0, 0, 0, 28),
+            BackColor = Tema.PermukaanKartu,
+        };
+        panelUlang.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        panelUlang.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelUlang.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelUlang.Controls.Add(ringkasan, 0, 0);
+        panelUlang.Controls.Add(tombolUlang, 1, 0);
+        panelUlang.Controls.Add(tombolBantuan, 2, 0);
+
+        var judulTopik = new Label
+        {
+            Text = "Topik latihan",
+            Font = Tema.FontSubjudul,
+            AutoSize = true,
+            Margin = new Padding(0, 0, 0, 12),
+        };
 
         _daftarTopik = new FlowLayoutPanel
         {
-            Location = new Point(24, 180),
-            Size = new Size(1040, 420),
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.LeftToRight,
+            WrapContents = true,
             AutoScroll = true,
-            Anchor = AnchorStyles.Top | AnchorStyles.Left
-                   | AnchorStyles.Right | AnchorStyles.Bottom,
+            Margin = Padding.Empty,
         };
+        _daftarTopik.SizeChanged += (_, _) => AturLebarKartu();
 
-        Controls.Add(judul);
-        Controls.Add(ringkasan);
-        Controls.Add(tombolUlang);
-        Controls.Add(tombolBantuan);
-        Controls.Add(_daftarTopik);
+        var isi = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 4,
+            Padding = new Padding(32, 24, 32, 24),
+        };
+        isi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        isi.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        isi.Controls.Add(judul, 0, 0);
+        isi.Controls.Add(panelUlang, 0, 1);
+        isi.Controls.Add(judulTopik, 0, 2);
+        isi.Controls.Add(_daftarTopik, 0, 3);
+        Controls.Add(isi);
     }
 
     public void TambahKartuTopik(string kode, string nama, string rumusUtama, int bintang)
     {
-        var kartu = new Panel
+        var kartu = new KartuTopik(nama, rumusUtama, $"{bintang} dari 9 bintang")
         {
-            Size = new Size(320, 170),
-            Margin = new Padding(0, 0, 16, 16),
-            BorderStyle = BorderStyle.FixedSingle,
+            Margin = new Padding(0, 0, JarakKartu, JarakKartu),
             Cursor = Cursors.Hand,
         };
-
-        var namaTopik = new Label
-        {
-            Text = nama,
-            Font = new Font("Segoe UI", 16F, FontStyle.Bold),
-            AutoSize = true,
-            MaximumSize = new Size(288, 0),
-            Location = new Point(16, 16),
-        };
-
-        var rumus = new Label
-        {
-            Text = rumusUtama,
-            AutoSize = true,
-            Location = new Point(16, 76),
-        };
-
-        var skor = new Label
-        {
-            Text = $"{bintang}/9 bintang",
-            AutoSize = true,
-            Location = new Point(16, 118),
-        };
-
-        kartu.Controls.Add(namaTopik);
-        kartu.Controls.Add(rumus);
-        kartu.Controls.Add(skor);
-
-        void Pilih(object? pengirim, EventArgs e)
-            => TopikDipilih?.Invoke(this, kode);
-
-        kartu.Click += Pilih;
-        namaTopik.Click += Pilih;
-        rumus.Click += Pilih;
-        skor.Click += Pilih;
+        kartu.Click += (_, _) => TopikDipilih?.Invoke(this, kode);
 
         _daftarTopik.Controls.Add(kartu);
+        AturLebarKartu();
+    }
+
+    private void AturLebarKartu()
+    {
+        if (_daftarTopik.ClientSize.Width <= 0)
+        {
+            return;
+        }
+
+        int lebarTersedia = _daftarTopik.ClientSize.Width - SystemInformation.VerticalScrollBarWidth;
+        int kolom = Math.Clamp((lebarTersedia + JarakKartu) / (LebarMinimumKartu + JarakKartu), 1, 3);
+        int lebarKartu = Math.Max(1, lebarTersedia / kolom - JarakKartu);
+
+        _daftarTopik.SuspendLayout();
+        try
+        {
+            foreach (Control kartu in _daftarTopik.Controls)
+            {
+                kartu.Width = lebarKartu;
+            }
+        }
+        finally
+        {
+            _daftarTopik.ResumeLayout();
+        }
+    }
+
+    private static Button BuatTombol(string teks, Color latar, Color teksTombol, Color garis)
+    {
+        var tombol = new Button
+        {
+            Text = teks,
+            BackColor = latar,
+            ForeColor = teksTombol,
+            FlatStyle = FlatStyle.Flat,
+            UseVisualStyleBackColor = false,
+            AutoSize = true,
+            Anchor = AnchorStyles.None,
+            MinimumSize = new Size(0, 44),
+            Padding = new Padding(12, 0, 12, 0),
+            Margin = Padding.Empty,
+        };
+        tombol.FlatAppearance.BorderColor = garis;
+        return tombol;
+    }
+
+    private sealed class KartuTopik : Button
+    {
+        private readonly string _rumus;
+        private readonly string _progres;
+
+        public KartuTopik(string nama, string rumus, string progres)
+        {
+            Text = nama;
+            AccessibleName = nama;
+            AccessibleDescription = $"{rumus}. {progres}.";
+            _rumus = rumus;
+            _progres = progres;
+
+            Height = 184;
+            FlatStyle = FlatStyle.Flat;
+            UseVisualStyleBackColor = false;
+            UseMnemonic = false;
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            bool disorot = ClientRectangle.Contains(PointToClient(MousePosition));
+            e.Graphics.Clear(disorot ? Tema.PermukaanSorot : Tema.PermukaanKartu);
+
+            using var garis = new Pen(Focused ? Tema.Aksen : Tema.Garis);
+            e.Graphics.DrawRectangle(garis, 0, 0, Width - 1, Height - 1);
+            if (Focused)
+            {
+                e.Graphics.DrawRectangle(garis, 2, 2, Width - 5, Height - 5);
+            }
+
+            const int inset = 20;
+            int lebarTeks = Math.Max(0, Width - 2 * inset);
+            const TextFormatFlags format = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding
+                | TextFormatFlags.EndEllipsis;
+            TextRenderer.DrawText(e.Graphics, Text, Tema.FontSubjudul,
+                new Rectangle(inset, 16, lebarTeks, 56), Tema.Teks, format | TextFormatFlags.WordBreak);
+            TextRenderer.DrawText(e.Graphics, _rumus, Tema.FontRumus,
+                new Rectangle(inset, 76, lebarTeks, 52), Tema.Aksen, format | TextFormatFlags.VerticalCenter);
+
+            e.Graphics.DrawLine(garis, inset, 140, Math.Max(inset, Width - inset), 140);
+            TextRenderer.DrawText(e.Graphics, _progres, Tema.FontIsi,
+                new Rectangle(inset, 144, lebarTeks, 32), Tema.TeksSekunder,
+                format | TextFormatFlags.VerticalCenter);
+        }
     }
 }

@@ -12,7 +12,9 @@ public class FormUtama : Form
         ClientSize = new Size(1100, 640);
         MinimumSize = new Size(1024, 600);
         StartPosition = FormStartPosition.CenterScreen;
-        Font = new Font("Segoe UI", 14F);
+        Font = Tema.FontIsi;
+        BackColor = Tema.Latar;
+        ForeColor = Tema.Teks;
 
         _wadah = new Panel { Dock = DockStyle.Fill };
         Controls.Add(_wadah);
