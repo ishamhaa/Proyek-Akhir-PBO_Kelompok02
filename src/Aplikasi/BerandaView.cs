@@ -185,9 +185,19 @@ public class BerandaView : UserControl
         _daftarTopik.SuspendLayout();
         try
         {
+            int tinggiKartu = 184;
             foreach (Control kartu in _daftarTopik.Controls)
             {
                 kartu.Width = lebarKartu;
+                if (kartu is KartuTopik topik)
+                {
+                    tinggiKartu = Math.Max(tinggiKartu, topik.TinggiDibutuhkan());
+                }
+            }
+
+            foreach (Control kartu in _daftarTopik.Controls)
+            {
+                kartu.Height = tinggiKartu;
             }
         }
         finally
@@ -234,6 +244,25 @@ public class BerandaView : UserControl
             UseMnemonic = false;
         }
 
+        public int TinggiDibutuhkan()
+        {
+            const int inset = 20;
+            int lebarTeks = Math.Max(0, Width - 2 * inset);
+            const TextFormatFlags format = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding
+                | TextFormatFlags.EndEllipsis;
+
+            int tinggiJudul = TextRenderer.MeasureText(
+                Text, Tema.FontSubjudul, new Size(lebarTeks, int.MaxValue),
+                format | TextFormatFlags.WordBreak).Height;
+            int tinggiRumus = TextRenderer.MeasureText(
+                _rumus, Tema.FontRumus, new Size(lebarTeks, int.MaxValue),
+                format | TextFormatFlags.WordBreak).Height;
+            int tinggiProgres = TextRenderer.MeasureText(
+                _progres, Tema.FontIsi, new Size(lebarTeks, int.MaxValue), format).Height;
+
+            return 16 + tinggiJudul + 8 + tinggiRumus + 10 + 1 + 10 + tinggiProgres + inset;
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             bool disorot = ClientRectangle.Contains(PointToClient(MousePosition));
@@ -246,19 +275,31 @@ public class BerandaView : UserControl
                 e.Graphics.DrawRectangle(garis, 2, 2, Width - 5, Height - 5);
             }
 
-            const int inset = 20;
-            int lebarTeks = Math.Max(0, Width - 2 * inset);
-            const TextFormatFlags format = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding
-                | TextFormatFlags.EndEllipsis;
-            TextRenderer.DrawText(e.Graphics, Text, Tema.FontSubjudul,
-                new Rectangle(inset, 16, lebarTeks, 56), Tema.Teks, format | TextFormatFlags.WordBreak);
-            TextRenderer.DrawText(e.Graphics, _rumus, Tema.FontRumus,
-                new Rectangle(inset, 76, lebarTeks, 52), Tema.Aksen, format | TextFormatFlags.VerticalCenter);
+        const int inset = 20;
+        int lebarTeks = Math.Max(0, Width - 2 * inset);
+        const TextFormatFlags format = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding
+            | TextFormatFlags.EndEllipsis;
 
-            e.Graphics.DrawLine(garis, inset, 140, Math.Max(inset, Width - inset), 140);
-            TextRenderer.DrawText(e.Graphics, _progres, Tema.FontIsi,
-                new Rectangle(inset, 144, lebarTeks, 32), Tema.TeksSekunder,
-                format | TextFormatFlags.VerticalCenter);
+        int tinggiProgres = TextRenderer.MeasureText(e.Graphics, _progres, Tema.FontIsi, new Size(lebarTeks, int.MaxValue), format).Height;
+        int atasProgres = Height - inset - tinggiProgres;
+        int garisY = atasProgres - 10;
+
+        int tinggiJudul = TextRenderer.MeasureText(
+            e.Graphics, Text, Tema.FontSubjudul, new Size(lebarTeks, int.MaxValue),
+            format | TextFormatFlags.WordBreak).Height;
+        TextRenderer.DrawText(e.Graphics, Text, Tema.FontSubjudul,
+            new Rectangle(inset, 16, lebarTeks, tinggiJudul), Tema.Teks,
+            format | TextFormatFlags.WordBreak);
+
+        int atasRumus = 16 + tinggiJudul + 8;
+        int tinggiRumus = Math.Max(0, garisY - 8 - atasRumus);
+        TextRenderer.DrawText(e.Graphics, _rumus, Tema.FontRumus,
+            new Rectangle(inset, atasRumus, lebarTeks, tinggiRumus), Tema.Aksen,
+                        format | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+
+        e.Graphics.DrawLine(garis, inset, garisY, Math.Max(inset, Width - inset), garisY);
+        TextRenderer.DrawText(e.Graphics, _progres, Tema.FontIsi,
+            new Rectangle(inset, atasProgres, lebarTeks, tinggiProgres), Tema.TeksSekunder, format);
         }
     }
 }

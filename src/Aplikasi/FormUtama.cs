@@ -137,10 +137,9 @@ public class FormUtama : Form
     private static string RingkasHasil(SesiSelesaiEventArgs hasil) =>
         $"{hasil.JumlahIngat} dari {hasil.JumlahKartu} kartu diingat ({hasil.PersenIngat}%).";
 
-    private void TampilkanBantuan() =>
-        MessageBox.Show(this,
-            "Pilih kelas, topik, dan level. Coba jawab dari ingatan, lalu balik kartu dan pilih Lupa, Ragu, atau Ingat."
-            + Environment.NewLine + Environment.NewLine
-            + "Dapatkan minimal 2 bintang untuk membuka level berikutnya.",
-            "Cara pakai", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        private void TampilkanBantuan()
+    {
+        using var bantuan = new BantuanView();
+        bantuan.ShowDialog(this);
+    }
 }
