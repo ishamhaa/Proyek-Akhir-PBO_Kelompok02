@@ -12,6 +12,18 @@ public static class IsiBankKartu
             IsiKartuRumus.KelilingKelas5(), IsiKartuSimbol.KelilingKelas5(), IsiKartuContoh.KelilingKelas5()));
         kelas5.TambahTopik(BuatTopik("luas-kelas5", "Luas Bangun Datar",
             IsiKartuRumus.LuasKelas5(), IsiKartuSimbol.LuasKelas5(), IsiKartuContoh.LuasKelas5()));
+        kelas5.TambahTopik(BuatTopik("sudut-kelas5", "Sudut Bangun Datar",
+            IsiKartuRumus.SudutKelas5(),
+            IsiKartuSimbol.SudutKelas5(),
+            IsiKartuContoh.SudutKelas5()));
+        kelas5.TambahTopik(BuatTopik("volume-kelas5", "Volume",
+            IsiKartuRumus.VolumeKelas5(),
+            IsiKartuSimbol.VolumeKelas5(),
+            IsiKartuContoh.VolumeKelas5()));
+        kelas5.TambahTopik(BuatTopik("rata-rata-kepadatan-kelas5", "Rata-rata dan Kepadatan",
+            IsiKartuRumus.RataRataKepadatanKelas5(),
+            IsiKartuSimbol.RataRataKepadatanKelas5(),
+            IsiKartuContoh.RataRataKepadatanKelas5()));
         kelas9.TambahTopik(BuatTopik("peluang-kelas9", "Peluang",
             IsiKartuRumus.PeluangKelas9(), IsiKartuSimbol.PeluangKelas9(), IsiKartuContoh.PeluangKelas9()));
 
