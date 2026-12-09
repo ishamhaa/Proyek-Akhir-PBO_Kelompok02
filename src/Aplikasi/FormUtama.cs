@@ -93,11 +93,38 @@ public class FormUtama : Form
 
     private void MulaiLevel(Dek dek, Topik topik, Level level)
     {
-        var sesi = new SesiKartu(KunciLevel(topik, level), level.DaftarButir);
+        string kunci = KunciLevel(topik, level);
+        // Dibaca sebelum sesi dimulai: ProgresPemain.Pantau menimpa persen terbaik saat sesi selesai.
+        int persenSebelumnya = _progres.PersenTerbaik(kunci);
+
+        var sesi = new SesiKartu(kunci, level.DaftarButir);
         TampilkanSesi(sesi, topik.Nama, level.Nomor,
             () => TampilkanLevel(dek, topik),
-            hasil => TampilkanLevel(dek, topik,
-                $"Level {level.Nomor} selesai. {RingkasHasil(hasil)}  ·  {level.Bintang(hasil.PersenIngat)} dari 3 bintang"));
+            hasil => TampilkanHasil(dek, topik, level, hasil, persenSebelumnya));
+    }
+
+    private void TampilkanHasil(Dek dek, Topik topik, Level level, SesiSelesaiEventArgs hasil, int persenSebelumnya)
+    {
+        var kartuLupa = level.DaftarButir.Where(k => k.PenilaianTerakhir == TingkatIngat.Lupa).ToList();
+        bool adaBerikutnya = topik.DaftarLevel.Any(l => l.Nomor == level.Nomor + 1);
+        bool terbuka = adaBerikutnya && BintangLevel(topik, level) >= 2;
+
+        var layar = new HasilView(
+            topik.Nama, level.Nomor, hasil, level.Bintang(hasil.PersenIngat),
+            persenSebelumnya, adaBerikutnya, terbuka, kartuLupa);
+        layar.BerandaDiminta += (_, _) => TampilkanBeranda(dek);
+        layar.CaraPakaiDiminta += (_, _) => TampilkanBantuan();
+        layar.UlangiLupaDiminta += (_, _) => UlangiKartuLupa(dek, topik, level, kartuLupa);
+        layar.LanjutDiminta += (_, _) => TampilkanLevel(dek, topik);
+        Tampilkan(layar);
+    }
+
+    private void UlangiKartuLupa(Dek dek, Topik topik, Level level, IReadOnlyList<Butir> kartuLupa)
+    {
+        var sesi = new SesiKartu($"{KunciLevel(topik, level)}.ulang-lupa", kartuLupa);
+        TampilkanSesi(sesi, topik.Nama, level.Nomor,
+            () => TampilkanLevel(dek, topik),
+            hasil => TampilkanLevel(dek, topik, $"Ulang kartu yang lupa selesai. {RingkasHasil(hasil)}"));
     }
 
     private void UlangSekarang(Dek dek)
