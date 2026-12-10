@@ -321,6 +321,131 @@ var progresLama = new ProgresPemain(memoriLama, new PengelolaPengulangan(jamProf
 progresLama.Muat();
 Cek(progresLama.PersenTerbaik("k") == 80 && progresLama.NamaSamaran == ProgresPemain.NamaSamaranBawaan && progresLama.HariBeruntun == 0 && progresLama.TanggalTerakhirAktif is null, "data progres M2 tanpa kolom baru tetap terbaca dengan nilai bawaan");
 
+// TantanganHarian, PapanPeringkat, dan EntriPeringkat (Isham)
+BankKartu BuatBankUji()
+{
+    var bankUji = new BankKartu();
+    var topikA = new Topik("topik-a", "Topik A");
+    var levelA = new Level(1);
+    for (int i = 1; i <= 12; i++) levelA.TambahButir(new KartuUji($"a{i:00}"));
+    topikA.TambahLevel(levelA);
+    var topikB = new Topik("topik-b", "Topik B");
+    var levelB = new Level(1);
+    for (int i = 1; i <= 4; i++) levelB.TambahButir(new KartuUji($"b{i:00}"));
+    topikB.TambahLevel(levelB);
+    bankUji.CariDek(5)!.TambahTopik(topikA);
+    bankUji.CariDek(9)!.TambahTopik(topikB);
+    return bankUji;
+}
+
+void SelesaikanSesi(SesiKartu s, TingkatIngat tingkat)
+{
+    while (!s.Selesai) { s.Balik(); s.Nilai(tingkat); }
+}
+
+var bankTh = BuatBankUji();
+var kartuTh = bankTh.DaftarDek.SelectMany(d => d.DaftarTopik).SelectMany(t => t.DaftarLevel).SelectMany(l => l.DaftarButir).ToList();
+var jamTh = new JamTetap(new DateOnly(2026, 12, 10));
+var pengelolaTh = new PengelolaPengulangan(jamTh, kartuTh);
+var progresTh = new ProgresPemain(new PenyimpananMemori(), pengelolaTh);
+progresTh.Muat();
+var tantangan = new TantanganHarian(bankTh, pengelolaTh, jamTh);
+
+Cek(!tantangan.BisaDimulai && tantangan.KartuHariIni().Count == 0, "tantangan harian: belum bisa dimulai sebelum ada kartu yang dinilai");
+Cek(Melempar<InvalidOperationException>(() => tantangan.BuatSesi()), "tantangan harian: BuatSesi ditolak bila belum ada topik yang dipelajari");
+
+var sesiTh = new SesiKartu("topik-a.level1", kartuTh.Where(k => k.Id.StartsWith("a")));
+progresTh.Pantau(sesiTh);
+SelesaikanSesi(sesiTh, TingkatIngat.Ingat);
+
+var hariIniTh = tantangan.KartuHariIni();
+Cek(tantangan.BisaDimulai, "tantangan harian: bisa dimulai setelah ada kartu yang dinilai");
+Cek(hariIniTh.Count == TantanganHarian.JumlahKartu, "tantangan harian: berisi paling banyak 10 kartu");
+Cek(hariIniTh.All(k => k.Id.StartsWith("a")), "tantangan harian: hanya dari topik yang sudah dipelajari");
+Cek(hariIniTh.Select(k => k.Id).Distinct().Count() == hariIniTh.Count, "tantangan harian: tidak ada kartu ganda");
+Cek(hariIniTh.Select(k => k.Id).SequenceEqual(tantangan.KartuHariIni().Select(k => k.Id)), "tantangan harian: kartu sama sepanjang hari");
+Cek(tantangan.Kunci == "tantangan-harian.2026-12-10", "tantangan harian: kunci memakai tanggal");
+
+var kartuKemarin = hariIniTh.Select(k => k.Id).ToList();
+jamTh.Majukan(1);
+Cek(!kartuKemarin.SequenceEqual(tantangan.KartuHariIni().Select(k => k.Id)), "tantangan harian: kartu berganti di hari berikutnya");
+jamTh.Majukan(-1);
+
+var sesiTantangan = tantangan.BuatSesi();
+Cek(sesiTantangan.JumlahKartu == 10 && sesiTantangan.Kunci == tantangan.Kunci, "tantangan harian: BuatSesi memakai kartu dan kunci hari ini");
+
+var sesiThB = new SesiKartu("topik-b.level1", kartuTh.Where(k => k.Id.StartsWith("b")));
+progresTh.Pantau(sesiThB);
+SelesaikanSesi(sesiThB, TingkatIngat.Ragu);
+var setelahDuaTopik = tantangan.KartuHariIni();
+Cek(setelahDuaTopik.Count == 10 && setelahDuaTopik.All(k => k.Id.StartsWith("a") || k.Id.StartsWith("b")), "tantangan harian: tetap 10 kartu setelah topik kedua dipelajari");
+
+// PapanPeringkat
+var jamPp = new JamTetap(new DateOnly(2026, 12, 10));
+var memoriPp = new PenyimpananMemori();
+var pengelolaPp = new PengelolaPengulangan(jamPp, kartu);
+var progresPp = new ProgresPemain(memoriPp, pengelolaPp);
+progresPp.Muat();
+var papan = new PapanPeringkat(jamPp, memoriPp, progresPp);
+
+var susunan = papan.Susun();
+Cek(susunan.Count == 1 + PapanPeringkat.JumlahRival, "papan: berisi pemain dan 3 rival");
+Cek(susunan.Count(e => e.Pemain) == 1, "papan: tepat satu baris milik pemain");
+Cek(susunan.Select(e => e.Nama).Distinct().Count() == susunan.Count, "papan: nama tidak ada yang kembar");
+Cek(susunan.Where(e => !e.Pemain).All(e => PapanPeringkat.NamaDiizinkan(e.Nama)), "papan: nama rival berasal dari daftar nama samaran");
+Cek(susunan.Select(e => e.Peringkat).SequenceEqual(new[] { 1, 2, 3, 4 }), "papan: peringkat 1 sampai 4 berurutan");
+Cek(susunan.Zip(susunan.Skip(1)).All(p => p.First.HariBeruntun >= p.Second.HariBeruntun), "papan: urut dari hari beruntun terbanyak");
+Cek(susunan.Select(e => (e.Nama, e.HariBeruntun)).SequenceEqual(papan.Susun().Select(e => (e.Nama, e.HariBeruntun))), "papan: susunan sama sepanjang hari");
+Cek(papan.PeringkatPemain() == susunan.First(e => e.Pemain).Peringkat, "papan: PeringkatPemain cocok dengan susunan");
+
+Cek(Melempar<ArgumentException>(() => papan.UbahNamaSamaran("Budi")) && progresPp.NamaSamaran == ProgresPemain.NamaSamaranBawaan, "papan: nama di luar daftar ditolak tanpa mengubah nama");
+Cek(Melempar<ArgumentException>(() => papan.UbahNamaSamaran("")) && progresPp.NamaSamaran == ProgresPemain.NamaSamaranBawaan, "papan: nama kosong ditolak");
+papan.UbahNamaSamaran("Kucing");
+Cek(progresPp.NamaSamaran == "Kucing" && papan.Susun().Count(e => e.Nama == "Kucing") == 1, "papan: nama dari daftar diterima dan rival tidak memakai nama yang sama");
+Cek(Melempar<ArgumentException>(() => new EntriPeringkat(" ", 1, false)) && Melempar<ArgumentOutOfRangeException>(() => new EntriPeringkat("Kucing", -1, false)), "entri: nama kosong dan hari beruntun negatif ditolak");
+
+// Event RekorBaru
+var rekorDiterima = new List<RekorBaruEventArgs>();
+papan.RekorBaru += (_, e) => rekorDiterima.Add(e);
+var sesiPp1 = new SesiKartu("pp.1", kartu);
+progresPp.Pantau(sesiPp1);
+papan.Pantau(sesiPp1);
+Cek(rekorDiterima.Count == 0, "RekorBaru: tidak dilempar sebelum sesi selesai");
+SelesaikanSesi(sesiPp1, TingkatIngat.Ingat);
+Cek(rekorDiterima.Count == 1 && rekorDiterima[0].HariBeruntun == 1 && rekorDiterima[0].RekorSebelumnya == 0 && papan.RekorHariBeruntun == 1, "RekorBaru: dilempar saat hari beruntun pertama tercapai");
+
+var sesiPp2 = new SesiKartu("pp.2", kartu);
+progresPp.Pantau(sesiPp2);
+papan.Pantau(sesiPp2);
+SelesaikanSesi(sesiPp2, TingkatIngat.Ingat);
+Cek(rekorDiterima.Count == 1, "RekorBaru: tidak dilempar lagi untuk sesi kedua di hari yang sama");
+
+jamPp.Majukan(1);
+var sesiPp3 = new SesiKartu("pp.3", kartu);
+progresPp.Pantau(sesiPp3);
+papan.Pantau(sesiPp3);
+SelesaikanSesi(sesiPp3, TingkatIngat.Lupa);
+Cek(rekorDiterima.Count == 2 && rekorDiterima[1].HariBeruntun == 2 && rekorDiterima[1].RekorSebelumnya == 1, "RekorBaru: dilempar saat hari beruntun melampaui rekor");
+
+var papanBaru = new PapanPeringkat(jamPp, memoriPp, progresPp);
+Cek(papanBaru.RekorHariBeruntun == 2, "papan: rekor pulih dari penyimpanan");
+
+jamPp.Majukan(3);
+Cek(progresPp.HariBeruntun == 0, "papan: hari beruntun terputus setelah melewatkan hari");
+var rekorSetelahPutus = new List<RekorBaruEventArgs>();
+papanBaru.RekorBaru += (_, e) => rekorSetelahPutus.Add(e);
+var sesiPp4 = new SesiKartu("pp.4", kartu);
+progresPp.Pantau(sesiPp4);
+papanBaru.Pantau(sesiPp4);
+SelesaikanSesi(sesiPp4, TingkatIngat.Ingat);
+Cek(rekorSetelahPutus.Count == 0 && papanBaru.RekorHariBeruntun == 2, "RekorBaru: tidak dilempar bila hari beruntun baru masih di bawah rekor lama");
+
+var memoriRusak = new PenyimpananMemori();
+memoriRusak.Simpan("mathflash.papan", "bukan json");
+var papanRusak = new PapanPeringkat(jamPp, memoriRusak, progresPp);
+Cek(papanRusak.RekorHariBeruntun == 0, "papan: data rekor rusak dimulai dari 0 tanpa melempar galat");
+Cek(Melempar<ArgumentNullException>(() => new PapanPeringkat(jamPp, memoriPp, null!)) && Melempar<ArgumentNullException>(() => new TantanganHarian(null!, pengelolaPp, jamPp)), "papan dan tantangan: dependensi null ditolak");
+
 Console.WriteLine(gagal == 0 ? "\nSemua pemeriksaan lulus." : $"\n{gagal} pemeriksaan gagal.");
 return gagal == 0 ? 0 : 1;
 
