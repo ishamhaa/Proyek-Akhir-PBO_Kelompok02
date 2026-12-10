@@ -81,6 +81,14 @@ public sealed class LevelView : UserControl
                 AccessibleDescription = keterangan,
                 Margin = new Padding(0, 0, 16, 0),
             };
+
+            if (terbuka)
+            {
+                pilih.FlatStyle = FlatStyle.Flat;
+                pilih.BackColor = Tema.Aksen;
+                pilih.ForeColor = Tema.TeksAksen;
+            }
+
             pilih.Click += (_, _) => LevelDipilih?.Invoke(this, level);
             baris.Controls.Add(pilih, 0, 0);
             baris.Controls.Add(new Label
