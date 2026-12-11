@@ -145,4 +145,108 @@ public static class IsiKartuSimbol
             "P(A) adalah peluang A. Aᶜ berisi semua hasil di luar A.",
             "Setiap hasil termasuk tepat satu dari A atau Aᶜ, jadi kedua peluang berjumlah 1."),
     };
+
+    public static IReadOnlyList<Butir> TranslasiRefleksiKelas9() => new KartuSimbol[]
+    {
+        new("k9-translasi-l2",
+            "Apa arti a dan b dalam rumus translasi P'(x + a, y + b)?",
+            "Translasi titik",
+            "P'(x + a, y + b)",
+            "x dan y adalah koordinat awal titik P. a adalah pergeseran mendatar (kanan/kiri) dan b adalah pergeseran tegak (atas/bawah).",
+            "Translasi menggeser setiap titik sejauh jarak yang sama pada arah sumbu-X dan sumbu-Y tanpa mengubah bentuk."),
+
+        new("k9-refleksi-sumbu-x-l2",
+            "Mengapa hanya nilai y yang berubah tanda saat refleksi terhadap sumbu-X?",
+            "Refleksi terhadap sumbu-X",
+            "P'(x, −y)",
+            "x adalah jarak mendatar dari sumbu-Y, y adalah jarak tegak dari sumbu-X, dan P' adalah bayangan.",
+            "Sumbu-X menjadi cermin mendatar, sehingga jarak ke cermin berbalik arah dari atas ke bawah atau sebaliknya sementara x tetap."),
+
+        new("k9-refleksi-sumbu-y-l2",
+            "Mengapa hanya nilai x yang berubah tanda saat refleksi terhadap sumbu-Y?",
+            "Refleksi terhadap sumbu-Y",
+            "P'(−x, y)",
+            "x adalah posisi mendatar titik awal dan y adalah ketinggiannya terhadap sumbu-X.",
+            "Sumbu-Y menjadi cermin tegak, sehingga posisi kiri dan kanan bertukar tanda sedangkan ketinggian y tetap."),
+
+        new("k9-refleksi-titik-asal-l2",
+            "Mengapa refleksi terhadap titik asal O(0, 0) mengubah tanda x dan y sekaligus?",
+            "Refleksi terhadap titik asal O(0, 0)",
+            "P'(−x, −y)",
+            "O(0, 0) adalah titik pusat koordinat; x dan y adalah koordinat titik asal P.",
+            "Titik asal berada tepat di tengah ruas garis PP', sehingga koordinat P' berlawanan arah pada sumbu-X maupun sumbu-Y."),
+
+        new("k9-refleksi-y-sama-x-l2",
+            "Mengapa x dan y bertukar tempat saat refleksi terhadap garis y = x?",
+            "Refleksi terhadap garis y = x",
+            "P'(y, x)",
+            "y = x adalah garis diagonal miring ke kanan atas dengan gradien 1; x dan y adalah koordinat awal.",
+            "Garis y = x berperan sebagai sumbu simetri yang menukar peran sumbu mendatar dan sumbu tegak."),
+
+        new("k9-refleksi-y-sama-min-x-l2",
+            "Apa perbedaan refleksi terhadap garis y = −x dibanding garis y = x?",
+            "Refleksi terhadap garis y = −x",
+            "P'(−y, −x)",
+            "x dan y adalah koordinat awal; garis y = −x adalah diagonal menurun yang melalui titik asal.",
+            "Karena syarat cerminnya y = −x, selain bertukar posisi seperti pada y = x, tanda kedua koordinat juga dibalik."),
+
+        new("k9-refleksi-x-sama-k-l2",
+            "Apa arti k dalam rumus refleksi terhadap garis x = k?",
+            "Refleksi terhadap garis x = k",
+            "P'(2k − x, y)",
+            "k adalah letak garis cermin vertikal terhadap sumbu-Y, x absis awal, dan y ordinat yang tetap.",
+            "Garis x = k menjadi titik tengah antara x dan x', sehingga (x + x') / 2 = k yang menghasilkan x' = 2k − x."),
+
+        new("k9-refleksi-y-sama-h-l2",
+            "Apa arti h dalam rumus refleksi terhadap garis y = h?",
+            "Refleksi terhadap garis y = h",
+            "P'(x, 2h − y)",
+            "h adalah ketinggian garis cermin horizontal terhadap sumbu-X, x absis yang tetap, dan y ordinat awal.",
+            "Garis y = h menjadi titik tengah antara y dan y', sehingga (y + y') / 2 = h yang menghasilkan y' = 2h − y."),
+    };
+
+    public static IReadOnlyList<Butir> RotasiDilatasiKekongruenanKelas9() => new KartuSimbol[]
+    {
+        new("k9-rotasi-90-berlawanan-l2",
+            "Mengapa rumus rotasi 90° berlawanan arah jarum jam menjadi P'(−y, x)?",
+            "Rotasi 90° berlawanan jarum jam",
+            "P'(−y, x)",
+            "x dan y adalah koordinat awal terhadap pusat rotasi O(0, 0).",
+            "Putaran 90° berlawanan jarum jam memindahkan sumbu-X positif ke sumbu-Y positif dan sumbu-Y positif ke sumbu-X negatif."),
+
+        new("k9-rotasi-90-searah-l2",
+            "Apa beda rotasi 90° searah jarum jam dengan berlawanan jarum jam?",
+            "Rotasi 90° searah jarum jam",
+            "P'(y, −x)",
+            "x dan y adalah koordinat awal; tanda minus pada y' menunjukkan perputaran searah jarum jam (−90°).",
+            "Putaran 90° searah jarum jam memindahkan sumbu-X positif ke sumbu-Y negatif dan sumbu-Y positif ke sumbu-X positif."),
+
+        new("k9-rotasi-180-l2",
+            "Mengapa hasil rotasi 180° terhadap O(0, 0) sama dengan refleksi terhadap titik asal?",
+            "Rotasi 180° pusat O(0, 0)",
+            "P'(−x, −y)",
+            "x dan y adalah koordinat awal terhadap pusat O(0, 0).",
+            "Memutar 180° membawa titik ke sisi berlawanan dengan jarak sama dari O, baik searah maupun berlawanan jarum jam."),
+
+        new("k9-dilatasi-pusat-o-l2",
+            "Apa arti faktor skala k dalam dilatasi pusat O(0, 0)?",
+            "Dilatasi pusat O(0, 0)",
+            "P'(k × x, k × y)",
+            "k adalah faktor skala pengali ukuran; x dan y adalah koordinat titik awal dari pusat O.",
+            "Dilatasi memperbesar (|k| > 1) atau memperkecil (0 < |k| < 1) jarak titik dari pusat sebesar k kali."),
+
+        new("k9-dilatasi-pusat-ab-l2",
+            "Mengapa rumus dilatasi pusat (a, b) memuat (x − a) dan (y − b)?",
+            "Dilatasi pusat (a, b)",
+            "P'(a + k(x − a), b + k(y − b))",
+            "(a, b) adalah pusat dilatasi, k faktor skala, serta (x − a) dan (y − b) adalah jarak titik ke pusat.",
+            "Skala k hanya mengalikan jarak titik dari pusat (a, b), bukan koordinatnya langsung dari titik (0, 0)."),
+
+        new("k9-syarat-kekongruenan-l2",
+            "Apa arti huruf S dan A pada syarat kekongruenan SSS, SAS, ASA, dan AAS?",
+            "Syarat dua segitiga kongruen",
+            "SSS, SAS, ASA, atau AAS",
+            "S (Side) adalah sisi yang sama panjang, dan A (Angle) adalah sudut yang sama besar sesuai urutannya.",
+            "Keempat kombinasi itu sudah cukup menjamin bentuk dan ukuran kedua segitiga sama persis."),
+    };
 }

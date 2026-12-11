@@ -127,4 +127,94 @@ public static class IsiKartuRumus
             "P(Aᶜ) = 1 − P(A)",
             "Peluang A dan peluang komplemennya berjumlah 1."),
     };
+
+    public static IReadOnlyList<Butir> TranslasiRefleksiKelas9() => new KartuRumus[]
+    {
+        new("k9-translasi-l1",
+            "Bagaimana menentukan koordinat bayangan titik P(x, y) jika digeser oleh translasi (a, b)?",
+            "Translasi titik",
+            "P'(x + a, y + b)",
+            "Tambahkan pergeseran a pada absis x dan pergeseran b pada ordinat y."),
+
+        new("k9-refleksi-sumbu-x-l1",
+            "Apa koordinat bayangan titik P(x, y) jika dicerminkan terhadap sumbu-X?",
+            "Refleksi terhadap sumbu-X",
+            "P'(x, −y)",
+            "Pencerminan terhadap sumbu-X hanya mengubah tanda ordinat y."),
+
+        new("k9-refleksi-sumbu-y-l1",
+            "Apa koordinat bayangan titik P(x, y) jika dicerminkan terhadap sumbu-Y?",
+            "Refleksi terhadap sumbu-Y",
+            "P'(−x, y)",
+            "Pencerminan terhadap sumbu-Y hanya mengubah tanda absis x."),
+
+        new("k9-refleksi-titik-asal-l1",
+            "Apa koordinat bayangan titik P(x, y) jika dicerminkan terhadap titik asal O(0, 0)?",
+            "Refleksi terhadap titik asal O(0, 0)",
+            "P'(−x, −y)",
+            "Ubah tanda kedua koordinat x dan y."),
+
+        new("k9-refleksi-y-sama-x-l1",
+            "Apa koordinat bayangan titik P(x, y) jika dicerminkan terhadap garis y = x?",
+            "Refleksi terhadap garis y = x",
+            "P'(y, x)",
+            "Tukar posisi absis x dan ordinat y."),
+
+        new("k9-refleksi-y-sama-min-x-l1",
+            "Apa koordinat bayangan titik P(x, y) jika dicerminkan terhadap garis y = −x?",
+            "Refleksi terhadap garis y = −x",
+            "P'(−y, −x)",
+            "Tukar posisi x dan y, lalu ubah tanda keduanya."),
+
+        new("k9-refleksi-x-sama-k-l1",
+            "Bagaimana rumus bayangan titik P(x, y) jika dicerminkan terhadap garis vertikal x = k?",
+            "Refleksi terhadap garis x = k",
+            "P'(2k − x, y)",
+            "Nilai y tetap, sedangkan x' dihitung dari dua kali k dikurangi x."),
+
+        new("k9-refleksi-y-sama-h-l1",
+            "Bagaimana rumus bayangan titik P(x, y) jika dicerminkan terhadap garis horizontal y = h?",
+            "Refleksi terhadap garis y = h",
+            "P'(x, 2h − y)",
+            "Nilai x tetap, sedangkan y' dihitung dari dua kali h dikurangi y."),
+    };
+
+    public static IReadOnlyList<Butir> RotasiDilatasiKekongruenanKelas9() => new KartuRumus[]
+    {
+        new("k9-rotasi-90-berlawanan-l1",
+            "Apa koordinat bayangan titik P(x, y) setelah rotasi 90° berlawanan arah jarum jam terhadap O(0, 0)?",
+            "Rotasi 90° berlawanan jarum jam",
+            "P'(−y, x)",
+            "Tukar x dan y, lalu ubah tanda komponen pertama menjadi −y."),
+
+        new("k9-rotasi-90-searah-l1",
+            "Apa koordinat bayangan titik P(x, y) setelah rotasi 90° searah jarum jam (−90°) terhadap O(0, 0)?",
+            "Rotasi 90° searah jarum jam",
+            "P'(y, −x)",
+            "Tukar x dan y, lalu ubah tanda komponen kedua menjadi −x."),
+
+        new("k9-rotasi-180-l1",
+            "Apa koordinat bayangan titik P(x, y) setelah rotasi 180° terhadap titik asal O(0, 0)?",
+            "Rotasi 180° pusat O(0, 0)",
+            "P'(−x, −y)",
+            "Putaran setengah lingkaran membalik tanda x dan y tanpa menukar posisinya."),
+
+        new("k9-dilatasi-pusat-o-l1",
+            "Bagaimana rumus bayangan titik P(x, y) oleh dilatasi berpusat di O(0, 0) dengan faktor skala k?",
+            "Dilatasi pusat O(0, 0)",
+            "P'(k × x, k × y)",
+            "Kalikan masing-masing koordinat x dan y dengan faktor skala k."),
+
+        new("k9-dilatasi-pusat-ab-l1",
+            "Bagaimana rumus bayangan titik P(x, y) oleh dilatasi berpusat di (a, b) dengan faktor skala k?",
+            "Dilatasi pusat (a, b)",
+            "P'(a + k(x − a), b + k(y − b))",
+            "Hitung jarak dari pusat (a, b), kalikan dengan k, lalu tambahkan kembali ke (a, b)."),
+
+        new("k9-syarat-kekongruenan-l1",
+            "Sebutkan empat syarat cukup agar dua segitiga pasti kongruen!",
+            "Syarat dua segitiga kongruen",
+            "SSS, SAS, ASA, atau AAS",
+            "Periksa pasangan sisi (S) dan sudut (A) yang bersesuaian pada kedua segitiga."),
+    };
 }
