@@ -446,6 +446,31 @@ var papanRusak = new PapanPeringkat(jamPp, memoriRusak, progresPp);
 Cek(papanRusak.RekorHariBeruntun == 0, "papan: data rekor rusak dimulai dari 0 tanpa melempar galat");
 Cek(Melempar<ArgumentNullException>(() => new PapanPeringkat(jamPp, memoriPp, null!)) && Melempar<ArgumentNullException>(() => new TantanganHarian(null!, pengelolaPp, jamPp)), "papan dan tantangan: dependensi null ditolak");
 
+// Pemeriksaan kelengkapan dan keunikan kartu di IsiBankKartu
+var bankLengkap = IsiBankKartu.Buat();
+var semuaIdKartu = bankLengkap.DaftarDek
+    .SelectMany(d => d.DaftarTopik)
+    .SelectMany(t => t.DaftarLevel)
+    .SelectMany(l => l.DaftarButir)
+    .Select(b => b.Id)
+    .ToList();
+Cek(semuaIdKartu.Distinct(StringComparer.Ordinal).Count() == semuaIdKartu.Count, "IsiBankKartu: seluruh Id kartu unik");
+
+var dek9 = bankLengkap.CariDek(9);
+var topikTranslasi = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "translasi-refleksi-kelas9");
+var topikRotasi = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "rotasi-dilatasi-kekongruenan-kelas9");
+Cek(topikTranslasi is not null && topikTranslasi.DaftarLevel.Count == 3 && topikTranslasi.DaftarLevel.All(l => l.DaftarButir.Count == 8),
+    "IsiBankKartu: topik translasi-refleksi-kelas9 punya 3 level masing-masing 8 kartu (24 kartu)");
+Cek(topikRotasi is not null && topikRotasi.DaftarLevel.Count == 3 && topikRotasi.DaftarLevel.All(l => l.DaftarButir.Count == 6),
+    "IsiBankKartu: topik rotasi-dilatasi-kekongruenan-kelas9 punya 3 level masing-masing 6 kartu (18 kartu)");
+var kartuBaru = new[] { topikTranslasi, topikRotasi }
+    .Where(t => t is not null)
+    .SelectMany(t => t!.DaftarLevel)
+    .SelectMany(l => l.DaftarButir)
+    .ToList();
+Cek(kartuBaru.Count == 42 && kartuBaru.All(b => !string.IsNullOrWhiteSpace(b.TampilBelakang()) && !string.IsNullOrWhiteSpace(b.UmpanBalik(TingkatIngat.Lupa))),
+    "IsiBankKartu: 42 kartu baru kelas 9 memiliki TampilBelakang dan UmpanBalik tidak kosong");
+
 Console.WriteLine(gagal == 0 ? "\nSemua pemeriksaan lulus." : $"\n{gagal} pemeriksaan gagal.");
 return gagal == 0 ? 0 : 1;
 

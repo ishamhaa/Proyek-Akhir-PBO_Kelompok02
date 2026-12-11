@@ -26,6 +26,14 @@ public static class IsiBankKartu
             IsiKartuContoh.RataRataKepadatanKelas5()));
         kelas9.TambahTopik(BuatTopik("peluang-kelas9", "Peluang",
             IsiKartuRumus.PeluangKelas9(), IsiKartuSimbol.PeluangKelas9(), IsiKartuContoh.PeluangKelas9()));
+        kelas9.TambahTopik(BuatTopik("translasi-refleksi-kelas9", "Translasi dan Refleksi",
+            IsiKartuRumus.TranslasiRefleksiKelas9(),
+            IsiKartuSimbol.TranslasiRefleksiKelas9(),
+            IsiKartuContoh.TranslasiRefleksiKelas9()));
+        kelas9.TambahTopik(BuatTopik("rotasi-dilatasi-kekongruenan-kelas9", "Rotasi, Dilatasi, dan Kekongruenan",
+            IsiKartuRumus.RotasiDilatasiKekongruenanKelas9(),
+            IsiKartuSimbol.RotasiDilatasiKekongruenanKelas9(),
+            IsiKartuContoh.RotasiDilatasiKekongruenanKelas9()));
 
         return bank;
     }

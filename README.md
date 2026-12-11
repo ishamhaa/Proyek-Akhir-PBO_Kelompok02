@@ -193,15 +193,15 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 | ID | Persyaratan | Status | Catatan |
 |---|---|---|---|
-| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | sebagian | Ide, proposal, dan mockup selesai; kerangka berjalan; isi dan uji coba belum |
-| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | sebagian | Sudah ada: `Butir` (abstract), `Level`, `JadwalKartu`, `SesiKartu`, `PengelolaPengulangan`, `ProgresPemain`, `IJam` (`JamTetap`, `JamSistem`), `IPenyimpanan`, `TransaksiProgres` (IDisposable), `PenilaianTidakValidException`, `DataProgresRusakException`. Belum ada: `Level.Bintang`, `KartuRumus`/`KartuSimbol`/`KartuContoh`, `BankKartu`, `Dek`, `Topik`, `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat` |
-| K6 | Event | sebagian | `SesiKartu.KartuDinilai` dan `SesiKartu.SesiSelesai` dilanggan `PengelolaPengulangan` dan `ProgresPemain` lewat `ProgresPemain.Pantau(sesi)` (diperiksa di `tests/Logika.Cek`; belum dipasang pada tampilan); `RekorBaru` belum |
-| K7 | Logika murni | sebagian | Logika tidak merujuk Windows Forms; waktu lewat `IJam`, penyimpanan lewat `IPenyimpanan`. `dotnet run --project tests/Logika.Cek` menjalankan satu sesi belajar tanpa tampilan (jadwal Leitner, simpan, muat, data rusak) |
+| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | sebagian | Ide, proposal, dan alur belajar utama (Beranda, Level, Kartu, Hasil, Cara Pakai) berjalan; isi kelas 5 lengkap (14 rumus × 3 level = 42 kartu) dan kelas 9 bertambah Peluang (12 kartu), Lingkaran L1 (6 kartu), serta Transformasi Geometri & Kekongruenan (42 kartu); `PeringkatView`, sisa isi kelas 9 (Lingkaran L2–L3 dan Bangun Ruang), uji coba ≥ 3 pengguna, dan paket rilis final masih tersisa |
+| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | selesai | Seluruh kelas di `Logika` sudah ada dan teruji: `Butir` (abstract), `KartuRumus`/`KartuSimbol`/`KartuContoh`, `BankKartu`/`Dek`/`Topik`/`Level` (`Level.Bintang`), `JadwalKartu`, `SesiKartu`, `PengelolaPengulangan`, `ProgresPemain`, `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat`, `IJam` (`JamTetap`, `JamSistem`), `IPenyimpanan` (`PenyimpananMemori`, `PenyimpananBerkas`), `TransaksiProgres` (`IDisposable`), `PenilaianTidakValidException`, `DataProgresRusakException` |
+| K6 | Event | sebagian | `SesiKartu.KartuDinilai` dan `SesiKartu.SesiSelesai` sudah terpasang di `KartuView`, `PengelolaPengulangan`, dan `ProgresPemain`; `PapanPeringkat.RekorBaru` sudah ada dan teruji di `tests/Logika.Cek`, tinggal dihubungkan ke `PeringkatView` |
+| K7 | Logika murni | selesai | Proyek `Logika` tidak merujuk Windows Forms; waktu lewat `IJam`, penyimpanan lewat `IPenyimpanan`. `dotnet run --project tests/Logika.Cek` memverifikasi seluruh alur logika (sesi, jadwal Leitner, simpan/muat, data rusak, `HariBeruntun`, `TantanganHarian`, `PapanPeringkat`, kelengkapan dan keunikan ID kartu) |
 
 ## Yang belum selesai
 
-- Persetujuan dosen atas perubahan rancangan 24 November 2026 (sasaran kelas 5 dan kelas 9, hanya kartu tanpa soal pilihan ganda), sebelum pos M2.
-- Kelas kartu (`KartuRumus`, `KartuSimbol`, `KartuContoh`), `BankKartu`/`Dek`/`Topik`, dan tampilan, supaya satu alur belajar dapat dijalankan di aplikasi dari awal sampai akhir (target pos M2, 29 November 2026, sudah lewat). Alur sesi, jadwal ulang, dan penyimpanan sudah berjalan di tingkat logika (`tests/Logika.Cek`).
-- `TantanganHarian`, `PapanPeringkat`, `EntriPeringkat`.
-- Isi 57 kartu inti (90 kartu tambahan menyusul sebelum batas akhir) dan uji coba pada minimal 3 pengguna (target pos M3, 6 Desember 2026).
-- Validasi isi: cek silang ke buku teks Kelas V dan Kelas IX oleh anggota lain, dan oleh guru matematika bila bersedia.
+- Layar `PeringkatView` dan penyambungan `TantanganHarian` / `PapanPeringkat` (`RekorBaru`) di `FormUtama` dan `BerandaView`.
+- Sisa isi pelajaran kelas 9: Lingkaran Level 2–3 serta topik Bangun Ruang Sisi Datar dan Bangun Ruang Sisi Lengkung.
+- Validasi isi: cek silang seluruh kartu ke buku teks Kelas V dan Kelas IX oleh anggota lain, dan oleh guru matematika bila bersedia.
+- Uji coba pengguna nyata pada minimal 3 pengguna sasaran beserta minimal 3 perbaikan dari temuan.
+- Paket rilis final (`win-x64` zip di GitHub Releases) dan **Laporan Akhir** (batas akhir Minggu, 13 Desember 2026).
