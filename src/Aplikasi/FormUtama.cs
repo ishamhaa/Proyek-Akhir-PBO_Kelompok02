@@ -8,12 +8,21 @@ public class FormUtama : Form
     private readonly BankKartu _bank;
     private readonly PengelolaPengulangan _pengulangan;
     private readonly ProgresPemain _progres;
+    private readonly PapanPeringkat _papan;
+    private readonly TantanganHarian _tantangan;
+    private RekorBaruEventArgs? _rekorBaru;
 
-    public FormUtama(BankKartu bank, PengelolaPengulangan pengulangan, ProgresPemain progres)
+    public FormUtama(BankKartu bank, PengelolaPengulangan pengulangan, ProgresPemain progres, PapanPeringkat papan, TantanganHarian tantangan)
     {
         _bank = bank;
         _pengulangan = pengulangan;
         _progres = progres;
+
+        _papan = papan;
+        _tantangan = tantangan;
+
+        // K6: berlangganan RekorBaru. Dilempar saat sesi apa pun selesai dan hari beruntun melampaui rekor.
+        _papan.RekorBaru += (_, e) => _rekorBaru = e;
 
         Text = "Mathflash";
         ClientSize = new Size(1100, 640);
@@ -46,7 +55,9 @@ public class FormUtama : Form
     private void TampilkanBeranda(Dek dek)
     {
         var dekAktif = dek;
-        var beranda = new BerandaView(_bank.DaftarDek, dek.Kelas, _pengulangan.JumlahJatuhTempo());
+        var beranda = new BerandaView(
+        _bank.DaftarDek, dek.Kelas, _pengulangan.JumlahJatuhTempo(),
+        _progres.HariBeruntun, _papan.PeringkatPemain());
 
         void IsiTopik()
         {
@@ -78,6 +89,7 @@ public class FormUtama : Form
         };
         beranda.CaraPakaiDiminta += (_, _) => TampilkanBantuan();
         beranda.UlangSekarangDiminta += (_, _) => UlangSekarang(dekAktif);
+        beranda.LihatPapanDiminta += (_, _) => TampilkanPeringkat(dekAktif);
 
         IsiTopik();
         Tampilkan(beranda);
@@ -145,10 +157,70 @@ public class FormUtama : Form
             });
     }
 
+        private void TampilkanPeringkat(Dek dek)
+    {
+        var layar = new PeringkatView(
+            _papan.HariIni, _progres.NamaSamaran, _progres.HariBeruntun, _tantangan.BisaDimulai,
+            _papan.Susun(), PapanPeringkat.DaftarNamaSamaran);
+        layar.BerandaDiminta += (_, _) => TampilkanBeranda(dek);
+        layar.CaraPakaiDiminta += (_, _) => TampilkanBantuan();
+        layar.MulaiTantanganDiminta += (_, _) => MulaiTantangan(dek);
+        // Ditunda sampai daftar nama menutup, karena layar ini diganti baru setelah nama berubah.
+        layar.NamaSamaranDipilih += (_, nama) => BeginInvoke(() => GantiNamaSamaran(dek, nama));
+        Tampilkan(layar);
+    }
+
+    private void MulaiTantangan(Dek dek)
+    {
+        SesiKartu sesi;
+        try
+        {
+            sesi = _tantangan.BuatSesi();
+        }
+        catch (InvalidOperationException e)
+        {
+            MessageBox.Show(e.Message, "Mathflash", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        TampilkanSesi(sesi, "Tantangan harian", nomorLevel: null,
+            () => TampilkanPeringkat(dek),
+            hasil =>
+            {
+                string pesan = RingkasHasil(hasil);
+                if (_rekorBaru is not null)
+                {
+                    pesan += $" Rekor baru: {_rekorBaru.HariBeruntun} hari beruntun!";
+                }
+
+                MessageBox.Show(pesan, "Hasil tantangan harian", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                TampilkanPeringkat(dek);
+            });
+    }
+
+    private void GantiNamaSamaran(Dek dek, string nama)
+    {
+        try
+        {
+            _papan.UbahNamaSamaran(nama);
+        }
+        catch (ArgumentException)
+        {
+            MessageBox.Show("Nama samaran harus dipilih dari daftar.", "Mathflash", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        finally
+        {
+            TampilkanPeringkat(dek);
+        }
+    }
+
     private void TampilkanSesi(
         SesiKartu sesi, string nama, int? nomorLevel, Action kembali, Action<SesiSelesaiEventArgs> selesai)
     {
+        _rekorBaru = null;
         _progres.Pantau(sesi);
+        // Urutan wajib: PapanPeringkat memeriksa rekor dari hari beruntun yang baru diperbarui ProgresPemain.
+        _papan.Pantau(sesi);
         var layar = new KartuView(sesi, nama, nomorLevel);
         layar.KeluarDiminta += (_, _) => kembali();
         layar.CaraPakaiDiminta += (_, _) => TampilkanBantuan();

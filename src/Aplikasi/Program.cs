@@ -16,8 +16,11 @@ internal static class Program
         var semuaKartu = bank.DaftarDek.SelectMany(dek => dek.DaftarTopik)
             .SelectMany(topik => topik.DaftarLevel)
             .SelectMany(level => level.DaftarButir);
-        var pengelola = new PengelolaPengulangan(new JamSistem(), semuaKartu);
+        var jam = new JamSistem();
+        var pengelola = new PengelolaPengulangan(jam, semuaKartu);
         var progres = new ProgresPemain(penyimpanan, pengelola);
+        var papan = new PapanPeringkat(jam, penyimpanan, progres);
+        var tantangan = new TantanganHarian(bank, pengelola, jam);
 
         try
         {
@@ -44,7 +47,7 @@ internal static class Program
             BeriTahu(string.Join(Environment.NewLine + Environment.NewLine, pesan));
         }
 
-        Application.Run(new FormUtama(bank, pengelola, progres));
+        Application.Run(new FormUtama(bank, pengelola, progres, papan, tantangan));
     }
 
     internal static BankKartu BuatBankKartu()

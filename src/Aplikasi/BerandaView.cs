@@ -12,8 +12,9 @@ public class BerandaView : UserControl
     public event EventHandler<string>? TopikDipilih;
     public event EventHandler? CaraPakaiDiminta;
     public event EventHandler? UlangSekarangDiminta;
+    public event EventHandler? LihatPapanDiminta;
 
-    public BerandaView(IReadOnlyList<Dek> daftarDek, int kelasAktif, int jumlahUlang)
+    public BerandaView(IReadOnlyList<Dek> daftarDek, int kelasAktif, int jumlahUlang, int hariBeruntun, int peringkat)
     {
         var judul = new Label
         {
@@ -51,7 +52,7 @@ public class BerandaView : UserControl
             ColumnCount = 3,
             RowCount = 1,
             Padding = new Padding(16),
-            Margin = new Padding(0, 0, 0, 28),
+            Margin = new Padding(0, 0, 0, 12),
             BackColor = Tema.PermukaanKartu,
         };
         panelUlang.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -60,6 +61,34 @@ public class BerandaView : UserControl
         panelUlang.Controls.Add(ringkasan, 0, 0);
         panelUlang.Controls.Add(tombolUlang, 1, 0);
         panelUlang.Controls.Add(tombolBantuan, 2, 0);
+        
+        var ringkasanTantangan = new Label
+        {
+            Text = $"Tantangan harian: {hariBeruntun} hari beruntun · Peringkatmu #{peringkat}",
+            ForeColor = Tema.TeksSekunder,
+            Anchor = AnchorStyles.Left,
+            AutoSize = true,
+            Margin = new Padding(0, 0, 16, 0),
+        };
+
+        var tombolPapan = BuatTombol("Lihat papan", Tema.PermukaanKartu, Tema.Teks, Tema.Garis);
+        tombolPapan.Click += (_, _) => LihatPapanDiminta?.Invoke(this, EventArgs.Empty);
+
+        var panelTantangan = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 2,
+            RowCount = 1,
+            Padding = new Padding(16),
+            Margin = new Padding(0, 0, 0, 28),
+            BackColor = Tema.PermukaanKartu,
+        };
+        panelTantangan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        panelTantangan.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        panelTantangan.Controls.Add(ringkasanTantangan, 0, 0);
+        panelTantangan.Controls.Add(tombolPapan, 1, 0);
 
         var judulTopik = new Label
         {
@@ -96,7 +125,7 @@ public class BerandaView : UserControl
         {
             Dock = DockStyle.Fill,
             ColumnCount = 1,
-            RowCount = 5,
+            RowCount = 6,
             Padding = new Padding(32, 24, 32, 24),
         };
         isi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -104,12 +133,14 @@ public class BerandaView : UserControl
         isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        isi.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         isi.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         isi.Controls.Add(judul, 0, 0);
         isi.Controls.Add(panelUlang, 0, 1);
-        isi.Controls.Add(judulTopik, 0, 2);
-        isi.Controls.Add(pilihanKelas, 0, 3);
-        isi.Controls.Add(_daftarTopik, 0, 4);
+        isi.Controls.Add(panelTantangan, 0, 2);
+        isi.Controls.Add(judulTopik, 0, 3);
+        isi.Controls.Add(pilihanKelas, 0, 4);
+        isi.Controls.Add(_daftarTopik, 0, 5);
         Controls.Add(isi);
     }
 

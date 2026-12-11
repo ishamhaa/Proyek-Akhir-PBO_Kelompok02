@@ -51,6 +51,9 @@ public class PapanPeringkat
     /// <summary>Hari beruntun terpanjang yang pernah dicapai pemain, 0 bila belum ada.</summary>
     public int RekorHariBeruntun => rekorHariBeruntun;
 
+    /// <summary>Tanggal hari ini menurut <see cref="IJam"/>, untuk judul papan.</summary>
+    public DateOnly HariIni => jam.HariIni;
+    
     /// <summary>Dilempar saat sesi selesai dan hari beruntun pemain melampaui rekor sebelumnya.</summary>
     public event EventHandler<RekorBaruEventArgs>? RekorBaru;
 
@@ -89,13 +92,14 @@ public class PapanPeringkat
 
         var daftar = new List<EntriPeringkat>
         {
-            new(progres.NamaSamaran, progres.HariBeruntun, pemain: true),
+            new(progres.NamaSamaran, progres.HariBeruntun, pemain: true,
+                main: progres.TanggalTerakhirAktif == jam.HariIni),
         };
 
         for (int i = 0; i < JumlahRival; i++)
         {
             int pilih = acak.Next(namaRival.Count);
-            daftar.Add(new EntriPeringkat(namaRival[pilih], acak.Next(1, 15), pemain: false));
+            daftar.Add(new EntriPeringkat(namaRival[pilih], acak.Next(1, 15), pemain: false, main: acak.Next(2) == 0));
             namaRival.RemoveAt(pilih);
         }
 
