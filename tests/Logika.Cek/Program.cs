@@ -404,6 +404,8 @@ papan.UbahNamaSamaran("Kucing");
 Cek(progresPp.NamaSamaran == "Kucing" && papan.Susun().Count(e => e.Nama == "Kucing") == 1, "papan: nama dari daftar diterima dan rival tidak memakai nama yang sama");
 Cek(Melempar<ArgumentException>(() => new EntriPeringkat(" ", 1, false)) && Melempar<ArgumentOutOfRangeException>(() => new EntriPeringkat("Kucing", -1, false)), "entri: nama kosong dan hari beruntun negatif ditolak");
 
+Cek(!new EntriPeringkat("Kucing", 1, false).Main && new EntriPeringkat("Kucing", 1, false, true).Main, "entri: Main bernilai false bila tidak diisi");
+
 // Event RekorBaru
 var rekorDiterima = new List<RekorBaruEventArgs>();
 papan.RekorBaru += (_, e) => rekorDiterima.Add(e);
@@ -411,8 +413,13 @@ var sesiPp1 = new SesiKartu("pp.1", kartu);
 progresPp.Pantau(sesiPp1);
 papan.Pantau(sesiPp1);
 Cek(rekorDiterima.Count == 0, "RekorBaru: tidak dilempar sebelum sesi selesai");
+
+Cek(papan.HariIni == jamPp.HariIni && !papan.Susun().First(e => e.Pemain).Main, "papan: HariIni mengikuti jam, dan pemain belum ditandai main sebelum sesi selesai");
+
 SelesaikanSesi(sesiPp1, TingkatIngat.Ingat);
 Cek(rekorDiterima.Count == 1 && rekorDiterima[0].HariBeruntun == 1 && rekorDiterima[0].RekorSebelumnya == 0 && papan.RekorHariBeruntun == 1, "RekorBaru: dilempar saat hari beruntun pertama tercapai");
+
+Cek(papan.Susun().First(e => e.Pemain).Main, "papan: pemain ditandai sudah main setelah menyelesaikan sesi hari ini");
 
 var sesiPp2 = new SesiKartu("pp.2", kartu);
 progresPp.Pantau(sesiPp2);
