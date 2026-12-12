@@ -313,4 +313,62 @@ public static class IsiKartuContoh
             "Pasangan yang sama adalah sisi AB–sudut B–sisi BC dan sisi PQ–sudut Q–sisi QR.",
             "Kongruen (syarat SAS)"),
     };
+
+    
+    public static IReadOnlyList<Butir> LingkaranKelas9() => new KartuContoh[]
+    {
+        new("k9-lingkaran-keliling-l3",
+            "Taman berbentuk lingkaran dengan jari-jari 7 m akan dipagari seluruh tepinya. Berapa panjang pagar yang dibutuhkan? Gunakan π ≈ 22/7.",
+            "Keliling lingkaran",
+            "K = 2 × π × r",
+            "r = 7 m dan π ≈ 22/7. Ditanya panjang pagar.",
+            "Pagar mengelilingi tepi taman, jadi yang dicari keliling, bukan luas.",
+            "K = 2 × 22/7 × 7. Hasilnya 2 × 22 = 44 m.",
+            "44 m"),
+
+        new("k9-lingkaran-luas-l3",
+            "Alas sebuah kaleng berbentuk lingkaran dengan diameter 20 cm. Berapa luas alas kaleng itu? Gunakan π ≈ 3,14.",
+            "Luas lingkaran",
+            "L = π × r²",
+            "d = 20 cm dan π ≈ 3,14. Ditanya luas alas kaleng.",
+            "Yang dicari daerah di dalam lingkaran, jadi memakai luas. Rumusnya memakai jari-jari, sehingga diameter diubah dulu.",
+            "r = 20 ÷ 2 = 10 cm. L = 3,14 × 10² = 3,14 × 100 = 314 cm².",
+            "314 cm²"),
+
+        new("k9-lingkaran-diameter-l3",
+            "Tutup panci berbentuk lingkaran dengan diameter 28 cm. Berapa jari-jari tutup itu?",
+            "Diameter",
+            "d = 2 × r",
+            "d = 28 cm. Ditanya jari-jari tutup.",
+            "Diameter dan jari-jari dihubungkan rumus d = 2 × r, jadi jari-jari dicari dengan membalik rumus itu.",
+            "Dari d = 2 × r diperoleh r = d ÷ 2 = 28 ÷ 2. Hasilnya 14 cm.",
+            "14 cm"),
+
+        new("k9-lingkaran-busur-l3",
+            "Sebuah busur menghadap sudut pusat 90° pada lingkaran berjari-jari 14 cm. Berapa panjang busur itu? Gunakan π ≈ 22/7.",
+            "Panjang busur",
+            "Busur = (α / 360°) × 2 × π × r",
+            "α = 90°, r = 14 cm, dan π ≈ 22/7. Ditanya panjang busur.",
+            "Busur hanya sebagian dari keliling, jadi keliling penuh dikalikan bagian sudutnya.",
+            "Keliling penuh = 2 × 22/7 × 14 = 88 cm. Busur = (90 / 360) × 88 = ¼ × 88 = 22 cm.",
+            "22 cm"),
+
+        new("k9-lingkaran-juring-l3",
+            "Sepotong pizza berbentuk juring dengan sudut pusat 60° pada lingkaran berjari-jari 21 cm. Berapa luas potongan itu? Gunakan π ≈ 22/7.",
+            "Luas juring",
+            "Juring = (α / 360°) × π × r²",
+            "α = 60°, r = 21 cm, dan π ≈ 22/7. Ditanya luas juring.",
+            "Potongan pizza berbentuk juring, yaitu bagian dari luas lingkaran sebesar α / 360°.",
+            "Luas lingkaran penuh = 22/7 × 21² = 22/7 × 441 = 1.386 cm². Juring = (60 / 360) × 1.386 = 1/6 × 1.386 = 231 cm².",
+            "231 cm²"),
+
+        new("k9-lingkaran-sudut-l3",
+            "Sudut keliling yang menghadap busur AB besarnya 35°. Berapa besar sudut pusat yang menghadap busur AB?",
+            "Sudut pusat dan sudut keliling",
+            "Sudut pusat = 2 × sudut keliling",
+            "Sudut keliling = 35° dan menghadap busur yang sama dengan sudut pusat. Ditanya besar sudut pusat.",
+            "Kedua sudut menghadap busur yang sama, sehingga berlaku sudut pusat = 2 × sudut keliling.",
+            "Sudut pusat = 2 × 35°. Hasilnya 70°.",
+            "70°"),
+    };
 }
