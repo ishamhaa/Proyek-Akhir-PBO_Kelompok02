@@ -257,4 +257,76 @@ public static class IsiKartuRumus
             "Sudut pusat selalu dua kali lipat sudut kelilingnya."),
     
     };
+
+    public static IReadOnlyList<Butir> BangunRuangSisiDatarKelas9() => new KartuRumus[]
+    {
+        new("k9-sisi-datar-luas-kubus-l1",
+            "Bagaimana cara menghitung luas permukaan kubus?",
+            "Luas permukaan kubus",
+            "L = 6 × s²",
+            "Kubus punya 6 sisi berbentuk persegi yang sama besar."),
+
+        new("k9-sisi-datar-luas-balok-l1",
+            "Bagaimana cara menghitung luas permukaan balok?",
+            "Luas permukaan balok",
+            "L = 2 × (p × l + p × t + l × t)",
+            "Balok punya tiga pasang sisi yang sama. Hitung luas tiap pasangan, jumlahkan, lalu kalikan 2."),
+
+        new("k9-sisi-datar-luas-prisma-l1",
+            "Bagaimana cara menghitung luas permukaan prisma?",
+            "Luas permukaan prisma",
+            "L = (2 × luas alas) + (keliling alas × tinggi prisma)",
+            "Alas dan atas prisma ada dua. Sisi-sisi tegaknya dihitung dari keliling alas × tinggi prisma."),
+
+        new("k9-sisi-datar-volume-kubus-l1",
+            "Bagaimana cara menghitung volume kubus?",
+            "Volume kubus",
+            "V = s × s × s = s³",
+            "Panjang rusuk dikalikan sebanyak tiga kali."),
+
+        new("k9-sisi-datar-volume-balok-l1",
+            "Bagaimana cara menghitung volume balok?",
+            "Volume balok",
+            "V = p × l × t",
+            "Kalikan panjang, lebar, dan tingginya."),
+
+        new("k9-sisi-datar-volume-prisma-l1",
+            "Bagaimana cara menghitung volume prisma?",
+            "Volume prisma",
+            "V = luas alas × tinggi prisma",
+            "Hitung dulu luas alasnya sesuai bentuk alas, misalnya segitiga atau persegi panjang."),
+
+        new("k9-sisi-datar-volume-limas-l1",
+            "Bagaimana cara menghitung volume limas?",
+            "Volume limas",
+            "V = 1/3 × luas alas × tinggi limas",
+            "Volume limas sepertiga dari volume prisma yang alas dan tingginya sama."),
+    };
+
+    public static IReadOnlyList<Butir> BangunRuangSisiLengkungKelas9() => new KartuRumus[]
+    {
+        new("k9-sisi-lengkung-luas-tabung-l1",
+            "Bagaimana cara menghitung luas permukaan tabung?",
+            "Luas permukaan tabung",
+            "L = 2 × π × r × (r + t)",
+            "Tabung punya dua tutup lingkaran dan satu selimut yang bila dibuka berbentuk persegi panjang."),
+
+        new("k9-sisi-lengkung-volume-tabung-l1",
+            "Bagaimana cara menghitung volume tabung?",
+            "Volume tabung",
+            "V = π × r² × t",
+            "Luas alas lingkaran (π × r²) dikalikan tinggi tabung."),
+
+        new("k9-sisi-lengkung-volume-kerucut-l1",
+            "Bagaimana cara menghitung volume kerucut?",
+            "Volume kerucut",
+            "V = 1/3 × π × r² × t",
+            "Volume kerucut sepertiga dari volume tabung yang jari-jari dan tingginya sama."),
+
+        new("k9-sisi-lengkung-volume-bola-l1",
+            "Bagaimana cara menghitung volume bola?",
+            "Volume bola",
+            "V = 4/3 × π × r³",
+            "Jari-jari dipangkatkan tiga, bukan dua."),
+    };
 }

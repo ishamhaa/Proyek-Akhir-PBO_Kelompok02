@@ -473,6 +473,12 @@ Cek(topikRotasi is not null && topikRotasi.DaftarLevel.Count == 3 && topikRotasi
 var topikLingkaran = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "lingkaran");
 Cek(topikLingkaran is not null && topikLingkaran.DaftarLevel.Count == 3 && topikLingkaran.DaftarLevel.All(l => l.DaftarButir.Count == 6),
     "IsiBankKartu: topik lingkaran punya 3 level masing-masing 6 kartu (18 kartu)");
+var topikSisiDatar = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "bangun-ruang-sisi-datar");
+Cek(topikSisiDatar is not null && topikSisiDatar.DaftarLevel.Count == 3 && topikSisiDatar.DaftarLevel.All(l => l.DaftarButir.Count == 7),
+    "IsiBankKartu: topik bangun-ruang-sisi-datar punya 3 level masing-masing 7 kartu (21 kartu)");
+var topikSisiLengkung = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "bangun-ruang-sisi-lengkung");
+Cek(topikSisiLengkung is not null && topikSisiLengkung.DaftarLevel.Count == 3 && topikSisiLengkung.DaftarLevel.All(l => l.DaftarButir.Count == 4),
+    "IsiBankKartu: topik bangun-ruang-sisi-lengkung punya 3 level masing-masing 4 kartu (12 kartu)");
 var kartuBaru = new[] { topikTranslasi, topikRotasi }
     .Where(t => t is not null)
     .SelectMany(t => t!.DaftarLevel)
