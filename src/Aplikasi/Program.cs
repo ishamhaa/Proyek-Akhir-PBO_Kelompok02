@@ -50,13 +50,7 @@ internal static class Program
         Application.Run(new FormUtama(bank, pengelola, progres, papan, tantangan));
     }
 
-    internal static BankKartu BuatBankKartu()
-    {
-        var bank = IsiBankKartu.Buat();
-        var kelas9 = bank.CariDek(9) ?? throw new InvalidOperationException("Dek Kelas 9 tidak tersedia.");
-        kelas9.TambahTopik(IsiBankKartu.BuatTopik("lingkaran", "Lingkaran", IsiKartu.Topik("lingkaran")));
-        return bank;
-    }
+    internal static BankKartu BuatBankKartu() => IsiBankKartu.Buat();
 
     private static void BeriTahu(string pesan) =>
         MessageBox.Show(pesan, "Mathflash", MessageBoxButtons.OK, MessageBoxIcon.Information);

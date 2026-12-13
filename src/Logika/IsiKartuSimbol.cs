@@ -249,4 +249,50 @@ public static class IsiKartuSimbol
             "S (Side) adalah sisi yang sama panjang, dan A (Angle) adalah sudut yang sama besar sesuai urutannya.",
             "Keempat kombinasi itu sudah cukup menjamin bentuk dan ukuran kedua segitiga sama persis."),
     };
+
+    
+    public static IReadOnlyList<Butir> LingkaranKelas9() => new KartuSimbol[]
+    {
+        new("k9-lingkaran-keliling-l2",
+            "Apa arti K, π, r, dan d pada rumus keliling lingkaran?",
+            "Keliling lingkaran",
+            "K = 2 × π × r  atau  K = π × d",
+            "K adalah keliling, π ≈ 3,14 atau 22/7, r adalah jari-jari, dan d adalah diameter.",
+            "Pada lingkaran mana pun, keliling dibagi diameter selalu bernilai π, sehingga K = π × d. Karena d = 2 × r, rumusnya juga boleh ditulis K = 2 × π × r."),
+
+        new("k9-lingkaran-luas-l2",
+            "Kenapa jari-jari pada rumus luas lingkaran dikuadratkan?",
+            "Luas lingkaran",
+            "L = π × r²",
+            "L adalah luas daerah lingkaran, π ≈ 3,14 atau 22/7, dan r adalah jari-jari.",
+            "Lingkaran dapat dipotong menjadi juring-juring kecil lalu disusun menyerupai persegi panjang dengan panjang π × r dan lebar r, sehingga luasnya π × r × r."),
+
+        new("k9-lingkaran-diameter-l2",
+            "Apa bedanya diameter dengan jari-jari?",
+            "Diameter",
+            "d = 2 × r",
+            "d adalah diameter, yaitu ruas garis dari tepi ke tepi yang melalui pusat. r adalah jari-jari, yaitu jarak pusat ke tepi.",
+            "Diameter tersusun dari dua jari-jari yang segaris melalui pusat, jadi panjangnya dua kali jari-jari."),
+
+        new("k9-lingkaran-busur-l2",
+            "Apa arti α pada rumus panjang busur, dan kenapa dibagi 360°?",
+            "Panjang busur",
+            "Busur = (α / 360°) × 2 × π × r",
+            "α adalah sudut pusat yang menghadap busur, 360° adalah sudut satu putaran penuh, dan 2 × π × r adalah keliling lingkaran penuh.",
+            "Panjang busur sebanding dengan sudut pusatnya. Pecahan α / 360° menunjukkan seberapa besar bagian keliling yang diambil busur itu."),
+
+        new("k9-lingkaran-juring-l2",
+            "Apa bedanya rumus luas juring dengan rumus panjang busur?",
+            "Luas juring",
+            "Juring = (α / 360°) × π × r²",
+            "α adalah sudut pusat juring, 360° adalah satu putaran penuh, dan π × r² adalah luas lingkaran penuh.",
+            "Juring adalah daerah yang dibatasi dua jari-jari dan satu busur. Bagiannya terhadap lingkaran penuh sama seperti busur, yaitu α / 360°, tetapi yang dikalikan luas, bukan keliling."),
+
+        new("k9-lingkaran-sudut-l2",
+            "Apa yang dimaksud sudut pusat dan sudut keliling?",
+            "Sudut pusat dan sudut keliling",
+            "Sudut pusat = 2 × sudut keliling",
+            "Sudut pusat adalah sudut yang titik sudutnya di pusat lingkaran, sedangkan sudut keliling titik sudutnya di tepi lingkaran.",
+            "Hubungan ini hanya berlaku bila kedua sudut menghadap busur yang sama. Akibatnya semua sudut keliling yang menghadap busur yang sama besarnya selalu sama."),
+    };
 }

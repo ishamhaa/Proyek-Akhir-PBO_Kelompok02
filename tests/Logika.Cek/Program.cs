@@ -469,7 +469,10 @@ var topikRotasi = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "rotasi-dilata
 Cek(topikTranslasi is not null && topikTranslasi.DaftarLevel.Count == 3 && topikTranslasi.DaftarLevel.All(l => l.DaftarButir.Count == 8),
     "IsiBankKartu: topik translasi-refleksi-kelas9 punya 3 level masing-masing 8 kartu (24 kartu)");
 Cek(topikRotasi is not null && topikRotasi.DaftarLevel.Count == 3 && topikRotasi.DaftarLevel.All(l => l.DaftarButir.Count == 6),
-    "IsiBankKartu: topik rotasi-dilatasi-kekongruenan-kelas9 punya 3 level masing-masing 6 kartu (18 kartu)");
+    "IsiBankKartu: topik rotasi-dilatasi-kekongruenan-kelas9 punya 3 level masing-masing 6 kartu (18 kartu)");  
+var topikLingkaran = dek9?.DaftarTopik.FirstOrDefault(t => t.Kode == "lingkaran");
+Cek(topikLingkaran is not null && topikLingkaran.DaftarLevel.Count == 3 && topikLingkaran.DaftarLevel.All(l => l.DaftarButir.Count == 6),
+    "IsiBankKartu: topik lingkaran punya 3 level masing-masing 6 kartu (18 kartu)");
 var kartuBaru = new[] { topikTranslasi, topikRotasi }
     .Where(t => t is not null)
     .SelectMany(t => t!.DaftarLevel)

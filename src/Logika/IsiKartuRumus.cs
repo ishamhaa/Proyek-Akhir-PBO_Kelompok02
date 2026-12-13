@@ -217,4 +217,44 @@ public static class IsiKartuRumus
             "SSS, SAS, ASA, atau AAS",
             "Periksa pasangan sisi (S) dan sudut (A) yang bersesuaian pada kedua segitiga."),
     };
+        
+    public static IReadOnlyList<Butir> LingkaranKelas9() => new KartuRumus[]
+    {
+        new("k9-lingkaran-keliling-l1",
+            "Bagaimana cara menghitung keliling lingkaran?",
+            "Keliling lingkaran",
+            "K = 2 × π × r  atau  K = π × d",
+            "Kalau yang diketahui diameter, pakai K = π × d."),
+
+        new("k9-lingkaran-luas-l1",
+            "Bagaimana cara menghitung luas lingkaran?",
+            "Luas lingkaran",
+            "L = π × r²",
+            "Jari-jari dikuadratkan dulu, baru dikalikan π."),
+
+        new("k9-lingkaran-diameter-l1",
+            "Apa hubungan diameter dengan jari-jari?",
+            "Diameter",
+            "d = 2 × r",
+            "Diameter selalu dua kali jari-jari."),
+
+        new("k9-lingkaran-busur-l1",
+            "Bagaimana cara menghitung panjang busur lingkaran?",
+            "Panjang busur",
+            "Busur = (α / 360°) × 2 × π × r",
+            "Bandingkan sudut pusatnya dengan 360°."),
+
+        new("k9-lingkaran-juring-l1",
+            "Bagaimana cara menghitung luas juring?",
+            "Luas juring",
+            "Juring = (α / 360°) × π × r²",
+            "Polanya sama seperti busur, tapi memakai luas."),
+
+        new("k9-lingkaran-sudut-l1",
+            "Apa hubungan sudut pusat dengan sudut keliling yang menghadap busur yang sama?",
+            "Sudut pusat dan sudut keliling",
+            "Sudut pusat = 2 × sudut keliling",
+            "Sudut pusat selalu dua kali lipat sudut kelilingnya."),
+    
+    };
 }

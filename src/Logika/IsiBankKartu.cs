@@ -24,6 +24,10 @@ public static class IsiBankKartu
             IsiKartuRumus.RataRataKepadatanKelas5(),
             IsiKartuSimbol.RataRataKepadatanKelas5(),
             IsiKartuContoh.RataRataKepadatanKelas5()));
+        kelas9.TambahTopik(BuatTopik("lingkaran", "Lingkaran",
+            IsiKartuRumus.LingkaranKelas9(),
+            IsiKartuSimbol.LingkaranKelas9(),
+            IsiKartuContoh.LingkaranKelas9()));
         kelas9.TambahTopik(BuatTopik("peluang-kelas9", "Peluang",
             IsiKartuRumus.PeluangKelas9(), IsiKartuSimbol.PeluangKelas9(), IsiKartuContoh.PeluangKelas9()));
         kelas9.TambahTopik(BuatTopik("translasi-refleksi-kelas9", "Translasi dan Refleksi",
