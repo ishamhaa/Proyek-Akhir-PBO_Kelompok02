@@ -91,7 +91,7 @@ public sealed class HasilView : UserControl
 
         var caraPakai = new Button
         {
-            Text = "?  Cara pakai",
+            Text = "?  Cara Pakai",
             AutoSize = true,
             MinimumSize = new Size(140, 44),
             Anchor = AnchorStyles.Right,
