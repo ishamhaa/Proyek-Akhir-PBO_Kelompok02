@@ -28,6 +28,14 @@ public static class IsiBankKartu
             IsiKartuRumus.LingkaranKelas9(),
             IsiKartuSimbol.LingkaranKelas9(),
             IsiKartuContoh.LingkaranKelas9()));
+        kelas9.TambahTopik(BuatTopik("bangun-ruang-sisi-datar", "Bangun Ruang Sisi Datar",
+            IsiKartuRumus.BangunRuangSisiDatarKelas9(),
+            IsiKartuSimbol.BangunRuangSisiDatarKelas9(),
+            IsiKartuContoh.BangunRuangSisiDatarKelas9()));
+        kelas9.TambahTopik(BuatTopik("bangun-ruang-sisi-lengkung", "Bangun Ruang Sisi Lengkung",
+            IsiKartuRumus.BangunRuangSisiLengkungKelas9(),
+            IsiKartuSimbol.BangunRuangSisiLengkungKelas9(),
+            IsiKartuContoh.BangunRuangSisiLengkungKelas9()));
         kelas9.TambahTopik(BuatTopik("peluang-kelas9", "Peluang",
             IsiKartuRumus.PeluangKelas9(), IsiKartuSimbol.PeluangKelas9(), IsiKartuContoh.PeluangKelas9()));
         kelas9.TambahTopik(BuatTopik("translasi-refleksi-kelas9", "Translasi dan Refleksi",

@@ -295,4 +295,87 @@ public static class IsiKartuSimbol
             "Sudut pusat adalah sudut yang titik sudutnya di pusat lingkaran, sedangkan sudut keliling titik sudutnya di tepi lingkaran.",
             "Hubungan ini hanya berlaku bila kedua sudut menghadap busur yang sama. Akibatnya semua sudut keliling yang menghadap busur yang sama besarnya selalu sama."),
     };
+
+    public static IReadOnlyList<Butir> BangunRuangSisiDatarKelas9() => new KartuSimbol[]
+    {
+        new("k9-sisi-datar-luas-kubus-l2",
+            "Apa arti L dan s pada rumus luas permukaan kubus, dan kenapa dikalikan 6?",
+            "Luas permukaan kubus",
+            "L = 6 × s²",
+            "L adalah luas permukaan kubus dan s adalah panjang rusuk kubus.",
+            "Kubus memiliki 6 sisi berbentuk persegi yang sama besar. Luas satu sisi adalah s × s = s², jadi seluruh permukaannya 6 × s²."),
+
+        new("k9-sisi-datar-luas-balok-l2",
+            "Apa arti p, l, dan t, dan kenapa ada tiga suku di dalam kurung?",
+            "Luas permukaan balok",
+            "L = 2 × (p × l + p × t + l × t)",
+            "L adalah luas permukaan balok, p adalah panjang, l adalah lebar, dan t adalah tinggi.",
+            "Balok punya tiga pasang sisi yang sama: alas dan atas (p × l), depan dan belakang (p × t), serta kiri dan kanan (l × t). Jumlah ketiganya dikalikan 2 karena setiap bentuk ada sepasang."),
+
+        new("k9-sisi-datar-luas-prisma-l2",
+            "Apa arti luas alas dan keliling alas pada rumus luas permukaan prisma?",
+            "Luas permukaan prisma",
+            "L = (2 × luas alas) + (keliling alas × tinggi prisma)",
+            "L adalah luas permukaan prisma. Luas alas adalah luas bidang alas, keliling alas adalah panjang garis tepi alas, dan tinggi prisma adalah jarak antara alas dan atas.",
+            "Alas dan atas prisma sama besar, jadi ada 2 × luas alas. Sisi-sisi tegaknya bila dibuka menjadi satu persegi panjang dengan panjang sama dengan keliling alas dan lebar sama dengan tinggi prisma."),
+
+        new("k9-sisi-datar-volume-kubus-l2",
+            "Kenapa volume kubus ditulis s³?",
+            "Volume kubus",
+            "V = s × s × s = s³",
+            "V adalah volume kubus dan s adalah panjang rusuk kubus.",
+            "Volume menghitung banyaknya kubus satuan yang memenuhi ruang. Kubus tersusun dari s kubus satuan ke arah panjang, s ke arah lebar, dan s ke arah tinggi, sehingga jumlahnya s × s × s."),
+
+        new("k9-sisi-datar-volume-balok-l2",
+            "Apa arti p, l, dan t pada rumus volume balok?",
+            "Volume balok",
+            "V = p × l × t",
+            "V adalah volume balok, p adalah panjang, l adalah lebar, dan t adalah tinggi.",
+            "Luas alas balok adalah p × l. Lapisan alas itu ditumpuk setinggi t, sehingga volumenya p × l × t."),
+
+        new("k9-sisi-datar-volume-prisma-l2",
+            "Kenapa volume prisma sama dengan luas alas dikalikan tinggi?",
+            "Volume prisma",
+            "V = luas alas × tinggi prisma",
+            "V adalah volume prisma, luas alas adalah luas bidang alas, dan tinggi prisma adalah jarak antara alas dan atas.",
+            "Prisma seperti tumpukan lapisan alas yang bentuknya sama. Tiap lapisan luasnya sama dengan luas alas dan tumpukannya setinggi tinggi prisma. Volume balok adalah kasus khusus dengan alas persegi panjang."),
+
+        new("k9-sisi-datar-volume-limas-l2",
+            "Kenapa volume limas memakai 1/3?",
+            "Volume limas",
+            "V = 1/3 × luas alas × tinggi limas",
+            "V adalah volume limas, luas alas adalah luas bidang alas, dan tinggi limas adalah jarak tegak lurus dari puncak ke alas.",
+            "Bila prisma dan limas punya alas serta tinggi yang sama, isi limas hanya sepertiga isi prisma. Sebuah kubus bahkan dapat dibagi menjadi tiga limas yang sama besar."),
+    };
+
+    public static IReadOnlyList<Butir> BangunRuangSisiLengkungKelas9() => new KartuSimbol[]
+    {
+        new("k9-sisi-lengkung-luas-tabung-l2",
+            "Apa arti r dan t, dan dari mana rumus luas permukaan tabung berasal?",
+            "Luas permukaan tabung",
+            "L = 2 × π × r × (r + t)",
+            "L adalah luas permukaan tabung, r adalah jari-jari alas, t adalah tinggi tabung, dan π ≈ 3,14 atau 22/7.",
+            "Tabung terdiri atas dua tutup lingkaran yang masing-masing luasnya π × r² dan satu selimut. Selimut bila dibuka menjadi persegi panjang dengan panjang 2 × π × r dan lebar t. Jumlahnya 2 × π × r² + 2 × π × r × t, yang dapat ditulis 2 × π × r × (r + t)."),
+
+        new("k9-sisi-lengkung-volume-tabung-l2",
+            "Kenapa volume tabung adalah π × r² × t?",
+            "Volume tabung",
+            "V = π × r² × t",
+            "V adalah volume tabung, π × r² adalah luas alas yang berbentuk lingkaran, dan t adalah tinggi tabung.",
+            "Tabung adalah prisma yang alasnya lingkaran. Volumenya luas alas dikalikan tinggi, dan luas alas lingkaran adalah π × r²."),
+
+        new("k9-sisi-lengkung-volume-kerucut-l2",
+            "Kenapa volume kerucut memakai 1/3?",
+            "Volume kerucut",
+            "V = 1/3 × π × r² × t",
+            "V adalah volume kerucut, r adalah jari-jari alas, t adalah tinggi kerucut dari puncak ke pusat alas, dan π ≈ 3,14 atau 22/7.",
+            "Bila kerucut dan tabung punya jari-jari serta tinggi yang sama, isi kerucut hanya sepertiga isi tabung. Hubungannya sama seperti limas terhadap prisma."),
+
+        new("k9-sisi-lengkung-volume-bola-l2",
+            "Apa arti r pada volume bola, dan kenapa dipangkatkan tiga?",
+            "Volume bola",
+            "V = 4/3 × π × r³",
+            "V adalah volume bola, r adalah jari-jari bola yaitu jarak dari pusat ke permukaan, dan π ≈ 3,14 atau 22/7.",
+            "Volume mengukur ruang tiga dimensi sehingga ukurannya berpangkat tiga, berbeda dari luas lingkaran yang berpangkat dua. Bola yang tepat masuk ke dalam tabung setinggi 2 × r memiliki volume 2/3 dari tabung itu, yaitu 2/3 × π × r² × 2 × r = 4/3 × π × r³."),
+    };
 }
