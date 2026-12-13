@@ -4,9 +4,11 @@ namespace Aplikasi;
 
 public sealed class LevelView : UserControl
 {
+    private const int LebarMaksimalKonten = 1270;
     private const int LebarMinimumKartu = 280;
 
     public event EventHandler? BerandaDiminta;
+    public event EventHandler? CaraPakaiDiminta;
     public event EventHandler<Level>? LevelDipilih;
 
     public LevelView(Topik topik, Func<Level, int> bintangLevel, string? hasilTerakhir)
@@ -19,7 +21,7 @@ public sealed class LevelView : UserControl
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
             ColumnCount = 1,
-            Padding = new Padding(32, 24, 32, 24),
+            Padding = new Padding(32, 20, 32, 16),
         };
         panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 
@@ -27,8 +29,12 @@ public sealed class LevelView : UserControl
 
         var judul = BuatRincian("Pilih level", Tema.Teks);
         judul.Font = Tema.FontJudul;
-        judul.Margin = new Padding(0, 0, 0, 16);
+        judul.Margin = new Padding(0, 0, 0, 4);
         panel.Controls.Add(judul);
+        var petunjuk = BuatRincian("Hafalkan rumusnya, pahami artinya, lalu gunakan pada soal.", Tema.TeksSekunder);
+        petunjuk.Margin = new Padding(0, 0, 0, 20);
+        panel.Controls.Add(petunjuk);
+        AturLebarTeks(panel, petunjuk);
 
         var panduan = BuatRincian(
             "Cara dapat bintang · 60% kartu Ingat = 1 bintang · 80% = 2 · 100% = 3",
@@ -63,6 +69,20 @@ public sealed class LevelView : UserControl
             terbuka = terbuka && lulus;
         }
 
+        SizeChanged += (_, _) =>
+        {
+            int tepi = Math.Max(32, (Width - LebarMaksimalKonten) / 2);
+            panel.Padding = new Padding(tepi, 20, tepi, 16);
+
+            // Sisakan ruang untuk judul, petunjuk dan panduan bintang.
+            int tinggi = Math.Clamp(ClientSize.Height - 270, 0, 430);
+            foreach (var kartu in kartuLevel)
+                kartu.MinimumSize = new Size(0, tinggi);
+
+            // Perbarui tinggi panel sebelum menghitung area gulir.
+            panel.PerformLayout();
+            PerformLayout();
+        };
         daftar.SizeChanged += (_, _) => SusunKartu(daftar, kartuLevel);
         panel.Controls.Add(daftar);
         panel.Controls.Add(panduan);
@@ -83,26 +103,19 @@ public sealed class LevelView : UserControl
             Dock = DockStyle.Top,
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            ColumnCount = 2,
+            ColumnCount = 3,
             RowCount = 1,
-            Margin = new Padding(0, 0, 0, 20),
+            Margin = new Padding(0, 0, 0, 16),
         };
         kepala.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         kepala.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        kepala.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
-        var kembali = new Button
-        {
-            Text = "← Beranda",
-            AutoSize = true,
-            MinimumSize = new Size(0, 44),
-            FlatStyle = FlatStyle.Flat,
-            UseVisualStyleBackColor = false,
-            BackColor = Tema.PermukaanKartu,
-            ForeColor = Tema.Teks,
-            Padding = new Padding(10, 0, 10, 0),
-            Margin = new Padding(0, 0, 12, 0),
-        };
-        kembali.FlatAppearance.BorderColor = Tema.Garis;
+        var bantuan = Tema.TombolNavigasi("?  Cara Pakai");
+        bantuan.Click += (_, _) => CaraPakaiDiminta?.Invoke(this, EventArgs.Empty);
+
+        var kembali = Tema.TombolNavigasi("←  Beranda");
+        kembali.Margin = new Padding(0, 0, 16, 0);
         kembali.Click += (_, _) => BerandaDiminta?.Invoke(this, EventArgs.Empty);
 
         var judulTopik = BuatRincian(namaTopik, Tema.Teks);
@@ -110,6 +123,7 @@ public sealed class LevelView : UserControl
         judulTopik.Margin = Padding.Empty;
         kepala.Controls.Add(kembali, 0, 0);
         kepala.Controls.Add(judulTopik, 1, 0);
+        kepala.Controls.Add(bantuan, 2, 0);
         return kepala;
     }
 
@@ -136,8 +150,8 @@ public sealed class LevelView : UserControl
             ColumnCount = 1,
             RowCount = 6,
             BackColor = Tema.PermukaanKartu,
-            Padding = new Padding(16),
-            Margin = new Padding(0, 0, 12, 12),
+            Padding = new Padding(24),
+            Margin = new Padding(0, 0, 0, 16),
         };
         kartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         for (int i = 0; i < 5; i++)
@@ -148,18 +162,22 @@ public sealed class LevelView : UserControl
         kartu.Paint += (_, e) => ControlPaint.DrawBorder(
             e.Graphics, kartu.ClientRectangle, Tema.Garis, ButtonBorderStyle.Solid);
 
-        var labelStatus = BuatRincian(status, Tema.TeksSekunder);
-        var judul = BuatRincian(judulLevel, Tema.Teks);
+        var labelStatus = BuatRincian($"Level {level.Nomor} · {status}", terbuka ? Tema.Aksen : Tema.TeksSekunder);
+        labelStatus.BackColor = terbuka ? Tema.PermukaanSorot : Tema.Latar;
+        labelStatus.Padding = new Padding(8, 3, 8, 3);
+        labelStatus.Margin = new Padding(0, 0, 0, 12);
+        var judul = BuatRincian(nama, Tema.Teks);
         judul.Font = Tema.FontSubjudul;
         var isi = BuatRincian(deskripsi, Tema.Teks);
-        var progres = BuatRincian(kemajuan, Tema.TeksSekunder);
+        var progres = BuatRincian($"{level.DaftarButir.Count} kartu", Tema.TeksSekunder);
+        progres.Margin = new Padding(0, 8, 0, 16);
 
         var pilih = new Button
         {
             Name = $"level{level.Nomor}",
             Text = aksi,
             AutoSize = true,
-            MinimumSize = new Size(0, 44),
+            MinimumSize = new Size(0, 56),
             Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
             FlatStyle = FlatStyle.Flat,
             UseVisualStyleBackColor = false,
@@ -188,6 +206,13 @@ public sealed class LevelView : UserControl
         {
             kartu.Controls.Add(BuatRincian(syarat, Tema.TeksSekunder), 0, 4);
         }
+        else
+        {
+            var nilai = BuatRincian(new string('★', bintang) + new string('☆', 3 - bintang), Tema.Aksen);
+            nilai.Font = Tema.FontRumus;
+            nilai.AccessibleName = $"{bintang} dari 3 bintang";
+            kartu.Controls.Add(nilai, 0, 4);
+        }
         kartu.Controls.Add(pilih, 0, 5);
         AturLebarTeks(kartu, kartu.Controls.OfType<Label>().ToArray());
         return kartu;
@@ -197,7 +222,7 @@ public sealed class LevelView : UserControl
     {
         int lebarKartu = Math.Max(LebarMinimumKartu, Tema.FontSubjudul.Height * 10);
         int kolom = Math.Clamp(daftar.ClientSize.Width / lebarKartu, 1, 3);
-        if (kolom == daftar.ColumnCount)
+        if (kolom == daftar.ColumnCount && daftar.RowCount > 0)
         {
             return;
         }
@@ -212,7 +237,9 @@ public sealed class LevelView : UserControl
 
         for (int i = 0; i < kartu.Count; i++)
         {
-            daftar.SetCellPosition(kartu[i], new TableLayoutPanelCellPosition(i % kolom, i / kolom));
+            int posisi = i % kolom;
+            kartu[i].Margin = new Padding(posisi * 24 / kolom, 0, (kolom - 1 - posisi) * 24 / kolom, 16);
+            daftar.SetCellPosition(kartu[i], new TableLayoutPanelCellPosition(posisi, i / kolom));
         }
         daftar.RowCount = (kartu.Count + kolom - 1) / kolom;
         daftar.ResumeLayout();
