@@ -18,4 +18,23 @@ internal static class Tema
     public static Color TeksSekunder { get; } = Color.FromArgb(84, 95, 88);
     public static Color Aksen { get; } = Color.FromArgb(45, 81, 62);
     public static Color TeksAksen { get; } = Color.White;
+
+    public static Button TombolNavigasi(string teks)
+    {
+        var tombol = new Button
+        {
+            Text = teks,
+            FlatStyle = FlatStyle.Flat,
+            UseVisualStyleBackColor = false,
+            BackColor = PermukaanKartu,
+            ForeColor = Teks,
+            AutoSize = true,
+            MinimumSize = new Size(0, 44),
+            Padding = new Padding(12, 0, 12, 0),
+            Anchor = AnchorStyles.None,
+            Margin = Padding.Empty,
+        };
+        tombol.FlatAppearance.BorderColor = Garis;
+        return tombol;
+    }
 }

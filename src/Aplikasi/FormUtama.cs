@@ -99,6 +99,7 @@ public class FormUtama : Form
     {
         var layar = new LevelView(topik, level => BintangLevel(topik, level), hasilTerakhir);
         layar.BerandaDiminta += (_, _) => TampilkanBeranda(dek);
+        layar.CaraPakaiDiminta += (_, _) => TampilkanBantuan();
         layar.LevelDipilih += (_, level) => MulaiLevel(dek, topik, level);
         Tampilkan(layar);
     }
